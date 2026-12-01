@@ -115,6 +115,16 @@ capture to XLA's default command buffers; it does not change walk counts, random
 seeds, stopping criteria, or voltage estimates.
 [XLA command buffer options](https://openxla.org/xla/command_buffer_tutorial)
 
+An experimental Pallas distance backend is available with Python 3.12+ and
+JAX 0.12.1+. Install with `uv sync --extra cuda --extra pallas`, then pass
+`--distance-backend pallas` to the CLI, or `distance_backend="pallas"` to
+`simulate` / `estimate_potential`. It uses a small Mosaic GPU kernel for float32
+2D CUDA distance queries with capacity at least 128; CPU, other devices, small
+clusters and 3D retain the JAX implementation. Mosaic GPU needs a supported
+NVIDIA architecture (tested here on the RTX 5090). JAX remains the default:
+the Pallas prototype has not shown a consistent solve-time advantage. Rounding
+differences can change hop counts, so exact seeded trajectories are not promised.
+
 Import the simulation with `from dielectric_breakdown import off_lattice`.
 Use `off_lattice.initialize(capacity, dimensions=2, seed=0)` to start a run and
 `off_lattice.simulate(state, steps=...)` to grow it. Pass the returned state back

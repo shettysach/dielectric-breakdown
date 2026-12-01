@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "eta": 0.65,
+  "allocated_capacity": 4096,
+  "candidates": 32,
+  "walkers": 128,
+  "max_hops": 512,
+  "epsilon": 0.01,
+  "max_proposals": 256,
+  "geometry": "radial",
+  "particle_radius": 1.0,
+  "outer_radius": 320.0,
+  "count": 4096,
+  "active": false,
+  "seconds": 10.859551531961188
+}

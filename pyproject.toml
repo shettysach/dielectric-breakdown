@@ -16,6 +16,9 @@ dielectric-breakdown = "dielectric_breakdown.cli:main"
 dielectric-render = "dielectric_breakdown.render:main"
 
 [project.optional-dependencies]
+pallas = [
+    "jax>=0.12.1; python_version >= '3.12'",
+]
 cuda = [
     "jax[cuda13]; sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')",
 ]

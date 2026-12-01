@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -21,8 +21,11 @@ dependencies = [
 
 [package.optional-dependencies]
 cuda = [
-    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, extra = ["cuda13"], marker = "python_full_version < '3.12' and ((platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux'))" },
-    { name = "jax", version = "0.12.1", source = { registry = "https://pypi.org/simple" }, extra = ["cuda13"], marker = "python_full_version >= '3.12' and ((platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux'))" },
+    { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, extra = ["cuda13"], marker = "(python_full_version < '3.12' and platform_machine == 'aarch64' and sys_platform == 'linux') or (python_full_version < '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "jax", version = "0.12.1", source = { registry = "https://pypi.org/simple" }, extra = ["cuda13"], marker = "(python_full_version >= '3.12' and platform_machine == 'aarch64' and sys_platform == 'linux') or (python_full_version >= '3.12' and platform_machine == 'x86_64' and sys_platform == 'linux')" },
+]
+pallas = [
+    { name = "jax", version = "0.12.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 render = [
     { name = "pillow" },
@@ -31,11 +34,12 @@ render = [
 [package.metadata]
 requires-dist = [
     { name = "jax" },
-    { name = "jax", extras = ["cuda13"], marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'cuda'" },
+    { name = "jax", marker = "python_full_version >= '3.12' and extra == 'pallas'", specifier = ">=0.12.1" },
+    { name = "jax", extras = ["cuda13"], marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'cuda')" },
     { name = "numpy" },
     { name = "pillow", marker = "extra == 'render'", specifier = ">=13.0.0" },
 ]
-provides-extras = ["cuda", "render"]
+provides-extras = ["pallas", "cuda", "render"]
 
 [[package]]
 name = "jax"

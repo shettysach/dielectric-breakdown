@@ -1,0 +1,137 @@
+THREE-SOLVER SCALING BENCHMARK: 256 TO 4096 ACTUAL PARTICLES
+Started 2026-12-01T10:03:35-0800; completed in 92.35 seconds (main run).
+NVIDIA GeForce RTX 5090, 595.99.02 driver, CUDA 13.2; shared desktop GPU.
+Python 3.12.13; JAX/jaxlib 0.12.1; WoSX 1.0; NumPy 2.5.5; Shapely 2.2.0;
+NVRTC pinned to 13.2.86. Full versions/source hashes/hardware samples: metadata.json.
+
+MEDIAN SOLVE LATENCY IN MILLISECONDS [Q25, Q75]
+Particles | WoSX | JAX | JAX + Pallas | Pallas speedup over JAX [95% bootstrap CI]
+256 | 0.786 [0.751, 0.848] | 0.805 [0.751, 0.915] | 0.864 [0.806, 0.973] | 0.932x [0.923, 0.955]
+512 | 0.734 [0.686, 0.777] | 0.858 [0.760, 0.937] | 0.907 [0.806, 0.995] | 0.946x [0.932, 0.954]
+1024 | 0.763 [0.719, 0.821] | 0.854 [0.768, 0.926] | 0.885 [0.795, 0.966] | 0.965x [0.949, 0.981]
+2048 | 0.710 [0.678, 0.745] | 0.843 [0.792, 0.966] | 0.852 [0.800, 0.966] | 0.990x [0.976, 1.005]
+4096 | 0.769 [0.737, 0.813] | 1.270 [1.173, 1.408] | 1.071 [0.986, 1.183] | 1.186x [1.175, 1.202]
+
+90 timed solves per backend and size: three independent saved query batches
+with 30 timing rounds each. 1350 timed solves total, plus 225 warmups.
+Every round randomly permutes all nine batch/backend cases. Seeds and execution
+order are saved. JAX and Pallas use matching fresh seeds per batch and repeat;
+WoSX reseeds from its clock while resetting statistics outside timing.
+The confidence intervals resample query batches and paired rounds. They are
+conditional on this cluster seed and hardware session; they do not establish
+performance variability across independently grown clusters or GPUs.
+
+PER-QUERY-BATCH MEDIANS (ms; batches 0 / 1 / 2)
+256: wosx 0.778 / 0.810 / 0.769; jax 0.792 / 0.807 / 0.818; pallas 0.856 / 0.864 / 0.864
+512: wosx 0.706 / 0.737 / 0.757; jax 0.841 / 0.883 / 0.856; pallas 0.896 / 0.927 / 0.907
+1024: wosx 0.782 / 0.729 / 0.765; jax 0.886 / 0.817 / 0.834; pallas 0.916 / 0.854 / 0.874
+2048: wosx 0.695 / 0.730 / 0.713; jax 0.828 / 0.828 / 0.906; pallas 0.848 / 0.822 / 0.908
+4096: wosx 0.782 / 0.766 / 0.765; jax 1.315 / 1.226 / 1.265; pallas 1.108 / 1.040 / 1.061
+
+ACCURACY AT EVERY SIZE
+For each backend and each query batch, two independent reference solves use
+8192 walks/query, epsilon .002 and max_hops 2048. Their average is that backend's
+reference. 90 reference solves total, separate from timed solves.
+All three backends are scored against the SAME JAX reference (exact disks).
+This remains a Monte Carlo reference, not ground truth: worst-case SE .0039.
+Own-reference RMSE is also given. Reference disagreement includes MC noise and
+WoSX polygon geometry differences. JAX/Pallas references share seed streams and
+must not be treated as independent when estimating reference uncertainty.
+Count | Backend | Common-ref RMSE | Bias | Zero estimates | Own-ref RMSE | Ref repeat RMSE | Ref disagreement vs JAX
+256 | wosx | 0.006310 | +0.000020 | 71.25% | 0.006322 | 0.001104 | 0.000871
+256 | jax | 0.006499 | +0.000115 | 70.73% | 0.006499 | 0.001164 | 0.000000
+256 | pallas | 0.006499 | +0.000115 | 70.73% | 0.006499 | 0.001164 | 0.000000
+512 | wosx | 0.004534 | -0.000071 | 81.70% | 0.004549 | 0.000708 | 0.000562
+512 | jax | 0.004900 | -0.000079 | 82.05% | 0.004900 | 0.001082 | 0.000000
+512 | pallas | 0.004900 | -0.000079 | 82.05% | 0.004900 | 0.001082 | 0.000000
+1024 | wosx | 0.003837 | -0.000097 | 88.65% | 0.003839 | 0.000779 | 0.000517
+1024 | jax | 0.003825 | +0.000103 | 87.60% | 0.003825 | 0.000614 | 0.000000
+1024 | pallas | 0.003825 | +0.000103 | 87.60% | 0.003825 | 0.000614 | 0.000000
+2048 | wosx | 0.001772 | -0.000020 | 96.53% | 0.001766 | 0.000358 | 0.000140
+2048 | jax | 0.001693 | -0.000023 | 96.42% | 0.001693 | 0.000260 | 0.000000
+2048 | pallas | 0.001693 | -0.000023 | 96.42% | 0.001693 | 0.000260 | 0.000000
+4096 | wosx | 0.003258 | +0.000001 | 92.85% | 0.003274 | 0.000421 | 0.000305
+4096 | jax | 0.002989 | -0.000018 | 92.43% | 0.002989 | 0.000372 | 0.000000
+4096 | pallas | 0.002989 | -0.000018 | 92.43% | 0.002989 | 0.000372 | 0.000000
+
+MAXIMUM OBSERVED UNFINISHED-WALK FRACTIONS (per query)
+Count | Timed JAX | Timed Pallas | WoSX diagnostic | Ref JAX | Ref Pallas | Ref WoSX diagnostic
+256 | 0 | 0 | 0 | 0 | 0 | 0
+512 | 0 | 0 | 0 | 0 | 0 | 0
+1024 | 0 | 0 | 0 | 0 | 0 | 0
+2048 | 0 | 0 | 0 | 0 | 0 | 0
+4096 | 0 | 0 | 0 | 0 | 0 | 0
+WoSX diagnostics use a separate shader copy whose terminal contribution is the
+indicator for ExceededMaxWalkLength. These are independent samples, not counters
+from the exact timed walks. All requested estimate counts were returned; no
+escaped/dropped walks. No hop extension was required. Observed zero is not a
+guarantee of a zero true probability. JAX truncates to zero; original WoSX
+projects unfinished walks onto the boundary.
+
+MEDIUM-CASE SENSITIVITY (batch 0)
+wosx: epsilon .002 -> .001 reference change RMSE 0.000723
+jax: epsilon .002 -> .001 reference change RMSE 0.000000
+pallas: epsilon .002 -> .001 reference change RMSE 0.000000
+WoSX 64 -> 128 particle segments / 2048 -> 4096 outer segments: change RMSE 0.000710
+
+ANALYTIC ANNULUS CHECK: radius-1 seed, radius-16 electrode, 8192 walks/query
+Query radii 2, 4, 8; expected 0.25, 0.5, 0.75.
+wosx: 0.250000, 0.491576, 0.748292
+jax: 0.260010, 0.494263, 0.751221
+pallas: 0.260010, 0.494263, 0.751221
+
+GEOMETRY AND SETUP COSTS (mean seconds across three query batches)
+Count | boundary segments | JAX transfer/compile | Pallas transfer/compile | polygons | WoSX task/BVH/transfer | WoSX solver compile/validation
+256 | 18942 | 0.3150 | 0.3317 | 0.0346 | 0.3796 | 0.7700
+512 | 35838 | 0.2957 | 0.3003 | 0.0750 | 0.3440 | 0.5161
+1024 | 69630 | 0.3133 | 0.3393 | 0.1716 | 0.3576 | 0.5202
+2048 | 137214 | 0.3230 | 0.3372 | 0.3824 | 0.3848 | 0.5309
+4096 | 272382 | 0.3491 | 0.3127 | 0.9377 | 0.5252 | 0.5363
+Setup buckets contain multiple operations; individual transfer and compilation
+costs are not separately isolated. Internal CPU BVH build timings are in run.log.
+WoSX reset/RNG/upload costs are recorded per repeat outside solve timing.
+Resident inputs and explicit completion synchronization are used throughout.
+WoSX's internal per-solve global-counter reset is included in its solve call.
+Rendering, readback for reports and file output are outside solve timing.
+
+INPUTS AND FAIRNESS
+Actual active counts and JAX capacities: 256,512,1024,2048,4096. Pallas's padded
+capacity equals actual capacity at every size: there is no power-of-two padding
+cliff in these cases. Shapes and query locations change with growth, so these
+are workload scaling measurements, not an isolated particle-count microbenchmark.
+One radial cluster, seed 7, eta .65, particle radius 1, outer radius 320, grown
+in 64-step chunks using JAX. Snapshot-only retry budget increased from 8 to 256
+to avoid the previous stochastic sampling stop. No substitution of smaller sizes.
+Growth reached 4096 after ~10.83 s including compilation. Saved three batches
+of 32 valid contact-center queries at each size, NumPy default_rng(7+count).
+Input audit checks parent contacts, pairwise nonoverlap, candidate contacts,
+electrode clearance, shapes and SHA256 hashes. Positions/parents/queries/keys
+are retained in NPZ files. See input-audit.json and preparation-settings.json.
+Float32 scalar voltage; cluster=0, outer electrode=1; source=absorption=0.
+JAX and Pallas share the same walk and RNG implementation; CUDA graph loop
+capture enabled for both. Pallas specializes nearest-center distances only.
+WoSX uses CUDA Walk on Spheres, persistent threads ON, 131072 resident threads,
+Russian roulette OFF, gradient control and antithetic variates OFF.
+WoSX geometry: Boolean union of inscribed disk polygons with shared contact
+vertices, then subtraction from the outer polygon; oriented domain loops.
+All query batches pass Shapely and WoSX signed-distance inside checks; the seed
+center and an external electrode probe pass outside checks. Base circle counts
+are 64 particle / 2048 electrode segments; added contact vertices prevent gaps.
+JAX uses exact disks and steps .999 times the sphere radius; WoSX uses polygons
+and the full radius, with a different RNG. Geometry bias and MC uncertainty
+remain relevant when interpreting small accuracy differences.
+
+LIMITATIONS
+One growth seed, three query batches, one shared display GPU; no universal
+performance claim. Clocks/temperature/power samples are stored before/after
+each size; clocks were not locked. Random order reduces order effects but does
+not eliminate system noise. Heavy screening produces many zero estimates, so
+small aggregate absolute RMSE does not establish uniformly small relative error.
+Equal walk counts, not matched-error optimization. Full growth, dynamic polygon
+union updates and BVH update latency are not included in the solve comparison.
+No visualization was generated.
+
+REPRODUCE: bash benchmarks/run_scaling.sh
+Requires pinned WoSX source setup from benchmarks/run.sh. All Python/package
+installation and execution use uv; no pip. Complete raw inputs, repeated
+measurements, references, setup costs, diagnostics and metadata are retained.

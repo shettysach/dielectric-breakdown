@@ -67,6 +67,7 @@ def main():
     parser.add_argument("--max-hops", type=int, default=128)
     parser.add_argument("--epsilon", type=float, default=0.01)
     parser.add_argument("--max-proposals", type=int, default=8)
+    parser.add_argument("--distance-backend", choices=("jax", "pallas"), default="jax")
     render.add_png_arguments(parser)
     args = parser.parse_args()
     if args.steps < 1 or not math.isfinite(args.eta) or args.eta < 0:
@@ -103,6 +104,7 @@ def main():
         "max_hops": args.max_hops,
         "epsilon": args.epsilon,
         "max_proposals": args.max_proposals,
+        "distance_backend": args.distance_backend,
     }
     final, history, compile_seconds, seconds = timed_run(
         off_lattice.simulate, state, kwargs, args.warmup
@@ -150,6 +152,7 @@ def main():
                     "max_hops",
                     "epsilon",
                     "max_proposals",
+                    "distance_backend",
                 )
             },
             "selected_potentials": history.potential.tolist(),

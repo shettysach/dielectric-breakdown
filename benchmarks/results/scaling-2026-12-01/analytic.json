@@ -1,0 +1,82 @@
+{
+  "expected": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "wosx": {
+    "setup": {
+      "segments": 2112,
+      "contact_pairs": 0,
+      "disk_segments": 64,
+      "outer_segments": 2048,
+      "polygon_construction_s": 0.0016776130069047213,
+      "task_bvh_compile_transfer_s": 0.4767352940980345,
+      "signed_distance_probes": [
+        -1.0,
+        -3.0,
+        -7.0,
+        0.9987953901290894,
+        1.0
+      ],
+      "solver_compile_validation_s": 0.5402488559484482
+    },
+    "run": {
+      "seconds": 0.09465939190704376,
+      "reset_seed_upload_s": 0.00021461595315486193,
+      "potential": [
+        0.2499999701976776,
+        0.4915764629840851,
+        0.7482917308807373
+      ],
+      "estimate_counts": [
+        8192,
+        8192,
+        8192
+      ],
+      "mean_hops": [
+        14.2174072265625,
+        15.0478515625,
+        14.0489501953125
+      ]
+    }
+  },
+  "jax": {
+    "setup": {
+      "transfer_compile_s": 0.5692315250635147
+    },
+    "run": {
+      "seconds": 0.002670049900189042,
+      "potential": [
+        0.260009765625,
+        0.4942626953125,
+        0.751220703125
+      ],
+      "unresolved": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hops": 120
+    }
+  },
+  "pallas": {
+    "setup": {
+      "transfer_compile_s": 0.45884724892675877
+    },
+    "run": {
+      "seconds": 0.0025475979782640934,
+      "potential": [
+        0.260009765625,
+        0.4942626953125,
+        0.751220703125
+      ],
+      "unresolved": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hops": 120
+    }
+  }
+}

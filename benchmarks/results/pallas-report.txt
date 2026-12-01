@@ -1,0 +1,39 @@
+Optional Pallas distance backend
+
+Small Mosaic GPU implementation in src/dielectric_breakdown/pallas.py.
+Each block loads contiguous particle coordinates and handles four queries.
+Only the distance query is specialized; the existing JAX walk and RNG are reused.
+Float32 2D CUDA, capacity >=128. CPU, other platforms, 3D, other dtypes and
+small capacities use the reference JAX distance query. Default backend is JAX.
+
+RTX 5090; 32 candidates, 128 walks each, epsilon .01, max_hops 512.
+Two warmups, ten synchronized solves per backend; GPU loop capture enabled.
+Fresh JAX and Pallas solves measured sequentially in the same process.
+
+Count | JAX ms | Pallas ms | maximum timed voltage difference from saved baseline
+256 | 0.770 | 0.848 | 0
+1024 | 0.914 | 0.906 | 0
+1083 | 0.796 | 0.907 | 0
+
+The Pallas backend is opt-in because it is not consistently faster.
+All 30 timed voltage batches match the saved baseline exactly, with zero
+unfinished walks. Hop counts can differ due to floating-point lowering.
+Both independent medium 8192-walk reference voltage checks pass against the
+saved reference estimates (absolute tolerance .0039); unfinished fractions match.
+All 13 simulation/CLI/Pallas tests pass on CPU and GPU, including padded queries,
+masked inactive capacity, zero occupied count, random distances and small growth.
+No rendering or visualization was generated.
+
+Usage (Python 3.12+):
+uv sync --locked --extra cuda --extra pallas
+uv run --extra cuda --extra pallas dielectric-breakdown --distance-backend pallas --output cluster.json
+
+Library: simulate(..., distance_backend="pallas") or
+estimate_potential(..., distance_backend="pallas"). Keep this argument static
+when constructing a jitted callable, as with the other solver settings.
+
+Reproduce validation:
+XLA_FLAGS=--xla_gpu_enable_command_buffer=+WHILE UV_CACHE_DIR=/tmp/dielectric-uv-cache XLA_PYTHON_CLIENT_PREALLOCATE=false uv run --extra cuda --extra pallas --no-sync python benchmarks/verify_pallas.py
+
+This is a distance kernel, not a fused complete-walk implementation. Large-case
+scaling beyond the saved 1083-particle snapshot is not established.

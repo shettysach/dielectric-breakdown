@@ -1,0 +1,4 @@
+256 0.8484699646942317 ms; voltage check passed
+1024 0.9063694742508233 ms; voltage check passed
+1083 0.9068900253623724 ms; voltage check passed
+Both 8192-walk references passed voltage checks

@@ -1,0 +1,18 @@
+test_3d_fallback (tests.test_pallas.PallasTests.test_3d_fallback) ... ok
+test_analytic_potential (tests.test_pallas.PallasTests.test_analytic_potential) ... ok
+test_distance_masks_capacity_and_pads_queries (tests.test_pallas.PallasTests.test_distance_masks_capacity_and_pads_queries) ... ok
+test_growth_matches_jax (tests.test_pallas.PallasTests.test_growth_matches_jax) ... ok
+test_random_distances_match_reference (tests.test_pallas.PallasTests.test_random_distances_match_reference) ... ok
+test_boundary_values_and_unfinished_walks (tests.test_off_lattice.OffLatticeTests.test_boundary_values_and_unfinished_walks) ... ok
+test_cluster_distance_ignores_unused_capacity (tests.test_off_lattice.OffLatticeTests.test_cluster_distance_ignores_unused_capacity) ... ok
+test_directional_geometry_boundary_values (tests.test_off_lattice.OffLatticeTests.test_directional_geometry_boundary_values) ... ok
+test_growth_records_touching_nonoverlapping_particles (tests.test_off_lattice.OffLatticeTests.test_growth_records_touching_nonoverlapping_particles) ... ok
+test_potential_matches_concentric_circle_solution (tests.test_off_lattice.OffLatticeTests.test_potential_matches_concentric_circle_solution) ... ok
+test_potential_matches_concentric_sphere_solution (tests.test_off_lattice.OffLatticeTests.test_potential_matches_concentric_sphere_solution) ... ok
+test_stopping_and_batched_3d_growth (tests.test_off_lattice.OffLatticeTests.test_stopping_and_batched_3d_growth) ... ok
+test_compiled_run_preserves_growth (tests.test_cli.TimedRunTests.test_compiled_run_preserves_growth) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 8.815s
+
+OK

@@ -177,13 +177,14 @@ class WosxCase:
 
 
 class JaxCase:
-    def __init__(self, positions, queries, *, outer=320., epsilon=.01, hops=512, walks=128):
+    def __init__(self, positions, queries, *, outer=320., epsilon=.01, hops=512, walks=128,
+                 distance_backend="jax"):
         t = time.perf_counter()
         self.p, self.q = jax.block_until_ready((jnp.array(positions), jnp.array(queries)))
         self.count = jnp.int32(len(positions))
         self.f = jax.jit(lambda p, q, key: dbm.estimate_potential(
             p, self.count, q, key, outer_radius=outer, epsilon=epsilon,
-            max_hops=hops, walkers=walks))
+            max_hops=hops, walkers=walks, distance_backend=distance_backend))
         self.f = self.f.lower(self.p, self.q, jax.random.key(0)).compile()
         self.info = dict(transfer_compile_s=time.perf_counter()-t)
         self.index = 0

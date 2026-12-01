@@ -110,18 +110,25 @@ def estimate_potential(
     walkers=32,
     max_hops=128,
     epsilon=0.01,
+    distance_backend="jax",
 ):
     """Estimate the probability of hitting the target before a zero-voltage boundary.
 
     epsilon is in position units. Unfinished walks contribute zero, so truncation
     gives a lower estimate; `unresolved` bounds the missing fraction per query.
     """
+    if distance_backend == "jax":
+        distance = cluster_distance
+    elif distance_backend == "pallas":
+        from .pallas import cluster_distance as distance
+    else:
+        raise ValueError(f"Unknown distance backend {distance_backend!r}.")
     starts = jnp.repeat(queries, walkers, axis=0)
 
     def classify(points, status):
         # Query all walks in parallel. Compacting unfinished walks into small
         # sequential batches costs more on GPU than the extra distance work.
-        inner = cluster_distance(points, positions, count) - particle_radius
+        inner = distance(points, positions, count) - particle_radius
         outer, enclosure = _electrode_clearances(
             points, outer_radius, particle_radius, geometry
         )
@@ -161,6 +168,7 @@ def estimate_potential(
         "walkers",
         "max_hops",
         "max_proposals",
+        "distance_backend",
     ),
 )
 def simulate(
@@ -176,6 +184,7 @@ def simulate(
     max_hops=128,
     epsilon=0.01,
     max_proposals=8,
+    distance_backend="jax",
 ):
     """Grow sequentially, sampling isotropic contact proposals and phi**eta.
 
@@ -229,6 +238,7 @@ def simulate(
                     walkers=walkers,
                     max_hops=max_hops,
                     epsilon=epsilon,
+                    distance_backend=distance_backend,
                 )
 
             estimate = lax.cond(
