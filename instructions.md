@@ -100,7 +100,7 @@ particle, so large runs become expensive; no spatial acceleration is implemented
 Distance queries run in parallel across all field walks at each hop.
 AMD and TPU benchmarking require the appropriate JAX installation on each
 target. CPU and NVIDIA GPU solver checks have been run; see the preliminary
-comparison in `benchmarks/results/scaling-2026-12-01/report.txt`.
+comparison in `benchmarks/results/presentation-rerun/report.txt`.
 
 Warmup is enabled by default, compiling and then running the entire simulation
 once before the timed run. For previews use `--no-warmup`, as above; leave warmup

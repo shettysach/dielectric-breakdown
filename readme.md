@@ -25,19 +25,54 @@ Original paper - https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.52.10
 
 ## Benchmark
 
-Median solve latency on an NVIDIA GeForce RTX 5090 for frozen radial clusters,
-with 32 query points and 128 walks per query. Each value summarizes 90 timed
-solves; brackets show the 25th and 75th percentiles in milliseconds.
+Median solve latency on an NVIDIA GeForce RTX 5090 across cluster seeds 7, 17,
+and 27, with 32 query points and 128 walks per query. Each cell summarizes 270
+timed solves across three query batches per seed. Brackets show the 25th and
+75th percentiles in milliseconds.
 
 | Active particles | WoSX (ms) | JAX (ms) | JAX + Pallas (ms) |
 | ---: | ---: | ---: | ---: |
-| 256 | 0.786 [0.751, 0.848] | 0.805 [0.751, 0.915] | 0.864 [0.806, 0.973] |
-| 512 | 0.734 [0.686, 0.777] | 0.858 [0.760, 0.937] | 0.907 [0.806, 0.995] |
-| 1024 | 0.763 [0.719, 0.821] | 0.854 [0.768, 0.926] | 0.885 [0.795, 0.966] |
-| 2048 | 0.710 [0.678, 0.745] | 0.843 [0.792, 0.966] | 0.852 [0.800, 0.966] |
-| 4096 | 0.769 [0.737, 0.813] | 1.270 [1.173, 1.408] | 1.071 [0.986, 1.183] |
+| 256 | 0.751 [0.702, 0.823] | 0.812 [0.752, 0.911] | 0.886 [0.822, 0.993] |
+| 512 | 0.729 [0.690, 0.783] | 0.798 [0.739, 0.883] | 0.861 [0.799, 0.954] |
+| 1024 | 0.723 [0.679, 0.788] | 0.834 [0.759, 0.943] | 0.857 [0.783, 0.967] |
+| 2048 | 0.740 [0.704, 0.796] | 0.898 [0.836, 0.988] | 0.887 [0.828, 0.976] |
+| 4096 | 0.748 [0.713, 0.788] | 1.235 [1.140, 1.322] | 0.934 [0.870, 0.999] |
+| 8192 | 0.762 [0.729, 0.805] | 1.874 [1.734, 2.109] | 1.050 [0.983, 1.161] |
+| 16384 | 0.775 [0.738, 0.821] | 8.829 [8.174, 9.631] | 1.627 [1.537, 1.737] |
 
-These are solve-only timings for one cluster seed and GPU session; setup costs
-are excluded. See the [full benchmark report](benchmarks/results/scaling-2026-12-01/report.txt)
-for methodology, accuracy checks, and setup costs.
+Pallas reaches 5.43× the solve throughput of JAX at 16,384 particles. WoSX has
+the lowest baseline solve median at every particle count. At 4,096 particles
+and 2,048 walks per query, Pallas takes 2.69 ms versus 9.98 ms for JAX and
+31.52 ms for WoSX, with measured RMSE of 0.00066–0.00075. Full growth to
+4,096 particles takes about 6.44 s with Pallas and 8.76 s with JAX across the three
+seeds, excluding compilation.
 
+![Particle scaling](benchmarks/results/presentation-rerun/particle-scaling.png)
+
+![Solve latency versus voltage RMSE at 4,096 particles](benchmarks/results/presentation-rerun/latency-accuracy.png)
+
+![Full cluster growth time](benchmarks/results/presentation-rerun/growth-time.png)
+
+All 40 controlled rerun jobs completed without failures in isolated processes,
+with GPU warmup, sampled GPU telemetry and host-memory safeguards. All requested
+counts were reached and no unfinished walks were observed. Clocks were not
+locked; 250 ms telemetry sampling misses some short timing windows. Accuracy
+references have finite Monte Carlo uncertainty, and screened regions produce
+many zero estimates. WoSX uses its default CUDA scheduling configuration.
+
+See the [controlled rerun report](benchmarks/results/presentation-rerun/report.txt)
+for measurements, telemetry and limitations.
+
+## Compiled GPU graph
+
+One Walk on Spheres hop, shown as optimized GPU HLO for 4,096 particles and
+32 queries × 128 walks. Pallas replaces the nearest-particle distance operation
+with a custom GPU kernel that reuses particle loads across four walks and skips
+loads when the whole group has finished. The surrounding walk loop remains in JAX.
+
+![Optimized HLO comparison of one Walk on Spheres hop in JAX and JAX + Pallas](docs/hlo/walk-hop-comparison.png)
+
+The annotated view collapses tuple, copy and hop-counter plumbing; the kernel
+inset shows source logic. Download the [SVG](docs/hlo/walk-hop-comparison.svg)
+or [PDF](docs/hlo/walk-hop-comparison.pdf), or inspect the full optimized HLO for
+[JAX](docs/hlo/jax-optimized.hlo) and [JAX + Pallas](docs/hlo/pallas-optimized.hlo).

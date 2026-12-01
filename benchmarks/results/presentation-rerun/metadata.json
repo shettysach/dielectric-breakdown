@@ -1,0 +1,19 @@
+{
+  "started": "Tue Dec  1 12:29:13 2026",
+  "sample_period_seconds": 0.25,
+  "rss_stop_gib": 16,
+  "minimum_host_available_gib": 4,
+  "worker_isolation": true,
+  "warmup_seconds_per_batch": 2,
+  "reference_source": "/home/sach/Desktop/dielectric-breakdown/benchmarks/results/expanded",
+  "gpu_memory_scope": "whole device, including desktop and other processes",
+  "source_hashes": {
+    "src/dielectric_breakdown/cli.py": "d7d2283f64d028a959dc159a56ac5713af71d8bb8a8f49d8a3b0c47d62668cec",
+    "src/dielectric_breakdown/pallas.py": "46f23f269a961e29db9dfabee6ae1acdd2ae58e1ed6684c1d4ce007e1efb4ba1",
+    "src/dielectric_breakdown/render.py": "cb7e550523c137f007703dff9480e4f6527171b2167a1b31f5218b9b2b1917c6",
+    "src/dielectric_breakdown/off_lattice.py": "d67516bb12d872fc795191de89eb4aacc493667cde70315f3e9f4f1638210c87",
+    "src/dielectric_breakdown/__init__.py": "c197a0a128cdc85dca6652dafc8e0ae58d8319b203ca6bb932e0f98dca52e284",
+    "/home/sach/Desktop/dielectric-breakdown/benchmarks/presentation_rerun.py": "f12de41638bda9f3f2430fd32a2ad8540f43a1c9f9a4eff12cfff2f80691a79c",
+    "/home/sach/Desktop/dielectric-breakdown/benchmarks/expanded.py": "9edd7e4aaca264e7e0a5bad55d0e267154e462f41954685994d941613ba5e075"
+  }
+}

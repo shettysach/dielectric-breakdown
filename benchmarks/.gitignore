@@ -1,7 +1,4 @@
-!results/*.json
-!results/pallas-fused/*.json
-!results/pallas-active/*.json
-!results/scaling-2026-12-01/*.json
+!results/presentation-rerun/*.json
+!results/presentation-rerun/references/*.json
+!results/presentation-rerun/*.png
 results/cuda-toolkit/
-results/profile/
-results/profile-device-loop/

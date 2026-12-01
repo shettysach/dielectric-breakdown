@@ -1,0 +1,88 @@
+Controlled rerun for presentation figures
+
+28 timing configurations and 12 full-growth measurements in fresh processes.
+Five initial warmups plus two seconds of continuous GPU warmup per query batch.
+Three query batches and 30 randomized solver rounds per batch.
+RSS stop threshold 16 GiB, minimum host available memory 4 GiB.
+The service has a 20 GiB hard memory cap and swap disabled.
+Inputs and independent exact-disk accuracy references are reused from the prior run.
+
+Median latency in milliseconds [Q25,Q75], pooled over seeds 7/17/27
+Particles | WoSX | JAX | Pallas
+256 | 0.751 [0.702,0.823] | 0.812 [0.752,0.911] | 0.886 [0.822,0.993]
+512 | 0.729 [0.690,0.783] | 0.798 [0.739,0.883] | 0.861 [0.799,0.954]
+1024 | 0.723 [0.679,0.788] | 0.834 [0.759,0.943] | 0.857 [0.783,0.967]
+2048 | 0.740 [0.704,0.796] | 0.898 [0.836,0.988] | 0.887 [0.828,0.976]
+4096 | 0.748 [0.713,0.788] | 1.235 [1.140,1.322] | 0.934 [0.870,0.999]
+8192 | 0.762 [0.729,0.805] | 1.874 [1.734,2.109] | 1.050 [0.983,1.161]
+16384 | 0.775 [0.738,0.821] | 8.829 [8.174,9.631] | 1.627 [1.537,1.737]
+
+Latency–accuracy sweep at 4096 particles, seed 7
+Walks | Backend | Median ms | RMSE | Bias | Zero frequency
+32 | WoSX | 0.668 | 0.006289 | +0.000129 | 0.971
+128 | WoSX | 0.767 | 0.003231 | +0.000012 | 0.935
+512 | WoSX | 1.382 | 0.001359 | +0.000012 | 0.891
+2048 | WoSX | 31.515 | 0.000655 | -0.000010 | 0.841
+32 | JAX | 0.689 | 0.005778 | -0.000034 | 0.973
+128 | JAX | 1.245 | 0.002834 | -0.000058 | 0.939
+512 | JAX | 2.970 | 0.001437 | -0.000031 | 0.893
+2048 | JAX | 9.981 | 0.000751 | +0.000001 | 0.835
+32 | JAX + Pallas | 0.735 | 0.005778 | -0.000034 | 0.973
+128 | JAX + Pallas | 0.944 | 0.002834 | -0.000058 | 0.939
+512 | JAX + Pallas | 1.391 | 0.001437 | -0.000031 | 0.893
+2048 | JAX + Pallas | 2.689 | 0.000751 | +0.000001 | 0.835
+
+Full growth median seconds over seeds (minimum–maximum seed median)
+Target | JAX | Pallas
+1024 | 1.022 | 0.967
+4096 | 8.760 | 6.437
+
+Telemetry audit
+Case | Peak worker RSS GiB | Minimum available host RAM GiB | Peak device-wide used memory GiB | Timed SM clock range MHz | Timed GPU temperature range C
+17-1024-particles-1024 | 2.71 | 24.12 | 2.77 | no sample | no sample
+17-16384-particles-16384 | 2.84 | 23.98 | 2.77 | (2940, 2940) | (51, 51)
+17-2048-particles-2048 | 2.73 | 24.09 | 2.77 | (2955, 2955) | (49, 49)
+17-256-particles-256 | 2.68 | 24.15 | 2.77 | (2955, 2955) | (47, 47)
+17-4096-particles-4096 | 2.78 | 24.01 | 2.77 | no sample | no sample
+17-4096-walks-2048 | 2.79 | 24.06 | 2.77 | (2940, 2940) | (49, 54)
+17-4096-walks-32 | 2.75 | 24.07 | 2.77 | (2955, 2955) | (47, 47)
+17-512-particles-512 | 2.70 | 24.14 | 2.77 | (2955, 2955) | (47, 47)
+17-8192-particles-8192 | 2.81 | 24.04 | 2.77 | (2947, 2947) | (51, 51)
+27-1024-particles-1024 | 2.72 | 23.99 | 2.77 | (2955, 2955) | (47, 48)
+27-16384-particles-16384 | 2.83 | 23.87 | 2.77 | (2940, 2940) | (51, 51)
+27-2048-particles-2048 | 2.70 | 24.10 | 2.77 | (2955, 2955) | (48, 49)
+27-256-particles-256 | 2.68 | 24.13 | 2.77 | (2955, 2955) | (46, 46)
+27-4096-particles-4096 | 2.78 | 24.01 | 2.77 | no sample | no sample
+27-4096-walks-2048 | 2.76 | 24.07 | 2.77 | (2940, 2940) | (48, 54)
+27-4096-walks-32 | 2.71 | 24.13 | 2.77 | (2955, 2955) | (47, 47)
+27-512-particles-512 | 2.69 | 24.15 | 2.77 | no sample | no sample
+27-8192-particles-8192 | 2.81 | 24.03 | 2.77 | (2947, 2947) | (51, 51)
+7-1024-particles-1024 | 2.72 | 24.12 | 2.77 | (2955, 2955) | (48, 48)
+7-16384-particles-16384 | 2.84 | 23.94 | 2.77 | (2940, 2940) | (51, 52)
+7-2048-particles-2048 | 2.69 | 24.15 | 2.77 | (2955, 2955) | (49, 49)
+7-256-particles-256 | 2.70 | 24.14 | 2.77 | (2955, 2955) | (45, 45)
+7-4096-particles-4096 | 2.77 | 24.04 | 2.77 | (2955, 2955) | (50, 50)
+7-4096-walks-2048 | 2.75 | 24.10 | 2.77 | (2932, 2940) | (49, 54)
+7-4096-walks-32 | 2.75 | 24.09 | 2.77 | (2955, 2955) | (47, 47)
+7-4096-walks-512 | 2.78 | 24.02 | 2.77 | (2925, 2940) | (53, 54)
+7-512-particles-512 | 2.70 | 24.12 | 2.77 | (2955, 2955) | (46, 46)
+7-8192-particles-8192 | 2.81 | 24.05 | 2.77 | (2947, 2947) | (51, 51)
+full-growth-17-1024-jax | 1.08 | 25.70 | 1.75 | no sample | no sample
+full-growth-17-1024-pallas | 1.10 | 25.62 | 1.75 | no sample | no sample
+full-growth-17-4096-jax | 1.11 | 25.68 | 1.75 | no sample | no sample
+full-growth-17-4096-pallas | 1.11 | 25.65 | 1.75 | no sample | no sample
+full-growth-27-1024-jax | 1.07 | 25.69 | 1.75 | no sample | no sample
+full-growth-27-1024-pallas | 1.11 | 25.60 | 2.26 | no sample | no sample
+full-growth-27-4096-jax | 1.10 | 25.66 | 1.75 | no sample | no sample
+full-growth-27-4096-pallas | 1.09 | 25.68 | 1.75 | no sample | no sample
+full-growth-7-1024-jax | 1.06 | 25.56 | 1.75 | no sample | no sample
+full-growth-7-1024-pallas | 1.12 | 25.56 | 1.75 | no sample | no sample
+full-growth-7-4096-jax | 1.10 | 25.63 | 1.75 | no sample | no sample
+full-growth-7-4096-pallas | 1.12 | 25.63 | 1.75 | no sample | no sample
+
+Observed memory peaks use 250 ms sampling and can miss shorter spikes. GPU memory is whole-device usage, including the desktop.
+GPU clocks are recorded and warmup is performed, but clocks are not locked. Three growth seeds provide preliminary shape variation.
+WoSX uses the default CUDA persistent-thread configuration with 131072 resident threads.
+WoSX scheduling has not been tuned for maximum performance. Its graph uses the installed direct CUDA dispatch path.
+Full growth excludes compilation and includes the retry budget max_proposals=256.
+Queries in screened regions can have high zero-estimate frequency. Shared references have finite Monte Carlo uncertainty.

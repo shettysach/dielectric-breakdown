@@ -1,4 +1,0 @@
-{
-  "seconds": 92.35105718800332,
-  "gpu_end": "name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], memory.used [MiB], utilization.gpu [%]\nNVIDIA GeForce RTX 5090, 595.99.02, 45, 2557 MHz, 13801 MHz, 78.35 W, 10780 MiB, 0 %\n"
-}

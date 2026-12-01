@@ -2,7 +2,7 @@
 
 Compare WoSX, JAX, and JAX + Pallas on the same NVIDIA GPU. Measure warmed
 potential-solve latency, voltage accuracy, and the costs of using the solver
-inside cluster growth. Extend the [existing results](benchmarks/results/scaling-2026-12-01/report.txt)
+inside cluster growth. Extend the [existing results](benchmarks/results/presentation-rerun/report.txt)
 with larger clusters and a small set of workload sweeps.
 
 ## Baseline

@@ -1,0 +1,69 @@
+{"stage": "case", "elapsed_seconds": 2.288818359375e-05, "case": "27-8192-particles-8192"}
+BVH construction time: 0.0966995 seconds
+BVH stats: 349777 nodes, 174889 leaves, 22 max depth, 542716 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+BVH construction time: 0.0946038 seconds
+BVH stats: 349777 nodes, 174889 leaves, 22 max depth, 542716 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+BVH construction time: 0.0958241 seconds
+BVH stats: 349777 nodes, 174889 leaves, 22 max depth, 542716 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+BVH construction time: 0.0952935 seconds
+BVH stats: 349777 nodes, 174889 leaves, 22 max depth, 542716 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx-diagnostic/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx-diagnostic/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx-diagnostic/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx-diagnostic/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
