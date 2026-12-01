@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet href="
+  data:text/css,
+  @import url(https://fonts.googleapis.com/css?family=Roboto:400,700);
+  svg text {
+    font-family: 'Roboto';
+    font-size: 12px;
+  }
+
+    %23node15:hover ~ %23edge16 text { fill: %231976d2; }
+  %23node15:hover ~ %23edge16 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node15:hover ~ %23edge16 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node16:hover ~ %23edge16 text { fill: %23d32f2f; }
+  %23node16:hover ~ %23edge16 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node16:hover ~ %23edge16 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node14:hover ~ %23edge15 text { fill: %231976d2; }
+  %23node14:hover ~ %23edge15 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node14:hover ~ %23edge15 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node15:hover ~ %23edge15 text { fill: %23d32f2f; }
+  %23node15:hover ~ %23edge15 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node15:hover ~ %23edge15 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node5:hover ~ %23edge12 text { fill: %231976d2; }
+  %23node5:hover ~ %23edge12 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node5:hover ~ %23edge12 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node13:hover ~ %23edge12 text { fill: %23d32f2f; }
+  %23node13:hover ~ %23edge12 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node13:hover ~ %23edge12 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node9:hover ~ %23edge8 text { fill: %231976d2; }
+  %23node9:hover ~ %23edge8 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node9:hover ~ %23edge8 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node10:hover ~ %23edge8 text { fill: %23d32f2f; }
+  %23node10:hover ~ %23edge8 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node10:hover ~ %23edge8 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node8:hover ~ %23edge6 text { fill: %231976d2; }
+  %23node8:hover ~ %23edge6 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node8:hover ~ %23edge6 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node9:hover ~ %23edge6 text { fill: %23d32f2f; }
+  %23node9:hover ~ %23edge6 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node9:hover ~ %23edge6 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node7:hover ~ %23edge7 text { fill: %231976d2; }
+  %23node7:hover ~ %23edge7 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node7:hover ~ %23edge7 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node10:hover ~ %23edge7 text { fill: %23d32f2f; }
+  %23node10:hover ~ %23edge7 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node10:hover ~ %23edge7 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node2:hover ~ %23edge3 text { fill: %231976d2; }
+  %23node2:hover ~ %23edge3 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node2:hover ~ %23edge3 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node6:hover ~ %23edge3 text { fill: %23d32f2f; }
+  %23node6:hover ~ %23edge3 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node6:hover ~ %23edge3 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23clust1:hover ~ %23edge3 text { fill: %23d32f2f; }
+  %23clust1:hover ~ %23edge3 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23clust1:hover ~ %23edge3 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node6:hover ~ %23edge4 text { fill: %231976d2; }
+  %23node6:hover ~ %23edge4 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node6:hover ~ %23edge4 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node7:hover ~ %23edge4 text { fill: %23d32f2f; }
+  %23node7:hover ~ %23edge4 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node7:hover ~ %23edge4 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node13:hover ~ %23edge14 text { fill: %231976d2; }
+  %23node13:hover ~ %23edge14 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node13:hover ~ %23edge14 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node14:hover ~ %23edge14 text { fill: %23d32f2f; }
+  %23node14:hover ~ %23edge14 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node14:hover ~ %23edge14 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node10:hover ~ %23edge9 text { fill: %231976d2; }
+  %23node10:hover ~ %23edge9 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node10:hover ~ %23edge9 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node11:hover ~ %23edge9 text { fill: %23d32f2f; }
+  %23node11:hover ~ %23edge9 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node11:hover ~ %23edge9 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node10:hover ~ %23edge10 text { fill: %231976d2; }
+  %23node10:hover ~ %23edge10 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node10:hover ~ %23edge10 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node11:hover ~ %23edge10 text { fill: %23d32f2f; }
+  %23node11:hover ~ %23edge10 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node11:hover ~ %23edge10 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node12:hover ~ %23edge13 text { fill: %231976d2; }
+  %23node12:hover ~ %23edge13 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node12:hover ~ %23edge13 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node13:hover ~ %23edge13 text { fill: %23d32f2f; }
+  %23node13:hover ~ %23edge13 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node13:hover ~ %23edge13 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node3:hover ~ %23edge1 text { fill: %231976d2; }
+  %23node3:hover ~ %23edge1 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node3:hover ~ %23edge1 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node4:hover ~ %23edge1 text { fill: %23d32f2f; }
+  %23node4:hover ~ %23edge1 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node4:hover ~ %23edge1 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23clust1:hover ~ %23edge1 text { fill: %23d32f2f; }
+  %23clust1:hover ~ %23edge1 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23clust1:hover ~ %23edge1 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node11:hover ~ %23edge11 text { fill: %231976d2; }
+  %23node11:hover ~ %23edge11 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node11:hover ~ %23edge11 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node12:hover ~ %23edge11 text { fill: %23d32f2f; }
+  %23node12:hover ~ %23edge11 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node12:hover ~ %23edge11 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node4:hover ~ %23edge2 text { fill: %231976d2; }
+  %23node4:hover ~ %23edge2 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node4:hover ~ %23edge2 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node5:hover ~ %23edge2 text { fill: %23d32f2f; }
+  %23node5:hover ~ %23edge2 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node5:hover ~ %23edge2 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node1:hover ~ %23edge5 text { fill: %231976d2; }
+  %23node1:hover ~ %23edge5 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node1:hover ~ %23edge5 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node8:hover ~ %23edge5 text { fill: %23d32f2f; }
+  %23node8:hover ~ %23edge5 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node8:hover ~ %23edge5 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23clust1:hover ~ %23edge5 text { fill: %23d32f2f; }
+  %23clust1:hover ~ %23edge5 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23clust1:hover ~ %23edge5 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+" type="text/css"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 15.1.1 (0)
+ -->
+<!-- Title: G Pages: 1 -->
+<svg width="560pt" height="971pt"
+ viewBox="0.00 0.00 560.00 971.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 967.37)">
+<title>G</title>
+<g id="a_graph0"><a xlink:title=" ">
+<polygon fill="white" stroke="none" points="-4,4 -4,-967.37 555.75,-967.37 555.75,4 -4,4"/>
+<text xml:space="preserve" text-anchor="start" x="167.5" y="-933.07" font-family="Times,serif" font-weight="bold" font-size="14.00">Computation distance_slice</text>
+<text xml:space="preserve" text-anchor="start" x="196.38" y="-919.07" font-family="Times,serif" font-weight="bold" font-size="14.00">ENTRY computation</text>
+</a>
+</g>
+<g id="clust1" class="cluster">
+<title>cluster_862998832</title>
+<g id="a_clust1"><a xlink:title=" ">
+<path fill="#f5f5f5" stroke="#c2c2c2" stroke-width="2" d="M20,-109.37C20,-109.37 418,-109.37 418,-109.37 424,-109.37 430,-115.37 430,-121.37 430,-121.37 430,-857.37 430,-857.37 430,-863.37 424,-869.37 418,-869.37 418,-869.37 20,-869.37 20,-869.37 14,-869.37 8,-863.37 8,-857.37 8,-857.37 8,-121.37 8,-121.37 8,-115.37 14,-109.37 20,-109.37"/>
+<text xml:space="preserve" text-anchor="start" x="54.75" y="-853.07" font-family="Times,serif" font-size="14.00">Fused expression for </text>
+<text xml:space="preserve" text-anchor="start" x="209.25" y="-853.07" font-family="Times,serif" font-weight="bold" font-size="14.00">input_reduce_fusion.1</text>
+<text xml:space="preserve" text-anchor="start" x="176.25" y="-839.07" font-family="Times,serif" font-size="14.00">input fusion</text>
+<text xml:space="preserve" text-anchor="start" x="174.38" y="-825.07" font-family="Times,serif" font-size="14.00">kind=kInput</text>
+</a>
+</g>
+</g>
+<!-- 862997520 -->
+<g id="node1" class="node">
+<title>862997520</title>
+<polygon fill="#ffb74d" stroke="#c88719" points="182.88,-913.37 43.12,-913.37 43.12,-877.37 182.88,-877.37 182.88,-913.37"/>
+<text xml:space="preserve" text-anchor="start" x="64.25" y="-897.07" font-family="Times,serif" font-weight="bold" font-size="14.00">Parameter 0</text>
+<text xml:space="preserve" text-anchor="start" x="51.12" y="-883.07" font-family="Times,serif" font-size="14.00">f32[4096,2]{1,0}</text>
+</g>
+<!-- 862712480 -->
+<g id="node8" class="node">
+<title>862712480</title>
+<polygon fill="#ffb74d" stroke="#c88719" points="182.88,-811.37 43.12,-811.37 43.12,-775.37 182.88,-775.37 182.88,-811.37"/>
+<text xml:space="preserve" text-anchor="start" x="64.25" y="-795.07" font-family="Times,serif" font-weight="bold" font-size="14.00">Parameter 0</text>
+<text xml:space="preserve" text-anchor="start" x="51.12" y="-781.07" font-family="Times,serif" font-size="14.00">f32[4096,2]{1,0}</text>
+</g>
+<!-- 862997520&#45;&gt;862712480 -->
+<g id="edge5" class="edge">
+<title>862997520&#45;&gt;862712480</title>
+<g id="a_edge5"><a xlink:title="walks &#45;&gt; param_0.838">
+<path fill="none" stroke="black" d="M113,-876.95C113,-862.11 113,-840.49 113,-823.09"/>
+<polygon fill="black" stroke="black" points="116.5,-823.1 113,-813.1 109.5,-823.1 116.5,-823.1"/>
+</a>
+</g>
+</g>
+<!-- 862998144 -->
+<g id="node2" class="node">
+<title>862998144</title>
+<polygon fill="#ffb74d" stroke="#c88719" points="394.88,-913.37 255.12,-913.37 255.12,-877.37 394.88,-877.37 394.88,-913.37"/>
+<text xml:space="preserve" text-anchor="start" x="276.25" y="-897.07" font-family="Times,serif" font-weight="bold" font-size="14.00">Parameter 1</text>
+<text xml:space="preserve" text-anchor="start" x="263.12" y="-883.07" font-family="Times,serif" font-size="14.00">f32[4096,2]{1,0}</text>
+</g>
+<!-- 862711168 -->
+<g id="node6" class="node">
+<title>862711168</title>
+<polygon fill="#ffb74d" stroke="#c88719" points="394.88,-811.37 255.12,-811.37 255.12,-775.37 394.88,-775.37 394.88,-811.37"/>
+<text xml:space="preserve" text-anchor="start" x="276.25" y="-795.07" font-family="Times,serif" font-weight="bold" font-size="14.00">Parameter 1</text>
+<text xml:space="preserve" text-anchor="start" x="263.12" y="-781.07" font-family="Times,serif" font-size="14.00">f32[4096,2]{1,0}</text>
+</g>
+<!-- 862998144&#45;&gt;862711168 -->
+<g id="edge3" class="edge">
+<title>862998144&#45;&gt;862711168</title>
+<g id="a_edge3"><a xlink:title="particles &#45;&gt; param_1.1124">
+<path fill="none" stroke="black" d="M325,-876.95C325,-862.11 325,-840.49 325,-823.09"/>
+<polygon fill="black" stroke="black" points="328.5,-823.1 325,-813.1 321.5,-823.1 328.5,-823.1"/>
+</a>
+</g>
+</g>
+<!-- 862999680 -->
+<g id="node3" class="node">
+<title>862999680</title>
+<polygon fill="#ffb74d" stroke="#c88719" points="551.75,-632.37 438.25,-632.37 438.25,-596.37 551.75,-596.37 551.75,-632.37"/>
+<text xml:space="preserve" text-anchor="start" x="446.25" y="-616.07" font-family="Times,serif" font-weight="bold" font-size="14.00">Parameter 2</text>
+<text xml:space="preserve" text-anchor="start" x="455.25" y="-602.07" font-family="Times,serif" font-size="14.00">pred[4096]</text>
+</g>
+<!-- 862786704 -->
+<g id="node4" class="node">
+<title>862786704</title>
+<polygon fill="#ffb74d" stroke="#c88719" points="402.75,-546.37 289.25,-546.37 289.25,-510.37 402.75,-510.37 402.75,-546.37"/>
+<text xml:space="preserve" text-anchor="start" x="297.25" y="-530.07" font-family="Times,serif" font-weight="bold" font-size="14.00">Parameter 2</text>
+<text xml:space="preserve" text-anchor="start" x="306.25" y="-516.07" font-family="Times,serif" font-size="14.00">pred[4096]</text>
+</g>
+<!-- 862999680&#45;&gt;862786704 -->
+<g id="edge1" class="edge">
+<title>862999680&#45;&gt;862786704</title>
+<g id="a_edge1"><a xlink:title="occupied &#45;&gt; param_2.745">
+<path fill="none" stroke="black" d="M464.13,-595.97C441.65,-583.3 411,-566.01 386.55,-552.23"/>
+<polygon fill="black" stroke="black" points="388.58,-549.36 378.15,-547.5 385.14,-555.46 388.58,-549.36"/>
+</a>
+</g>
+</g>
+<!-- 860932800 -->
+<g id="node5" class="node">
+<title>860932800</title>
+<g id="a_node5"><a xlink:title="jit(solve)/while/body/vmap(jit(_where))/broadcast_in_dim">
+<polygon fill="#fff9c4" stroke="#cbc693" points="422.38,-453.37 231.62,-453.37 231.62,-403.37 422.38,-403.37 422.38,-453.37"/>
+<text xml:space="preserve" text-anchor="start" x="239.62" y="-437.07" font-family="Times,serif" font-weight="bold" font-size="14.00">broadcast_in_dim.94.3</text>
+<text xml:space="preserve" text-anchor="start" x="267" y="-423.07" font-family="Times,serif" font-size="14.00">dimensions={1}</text>
+<text xml:space="preserve" text-anchor="start" x="246.75" y="-409.07" font-family="Times,serif" font-size="14.00">pred[4096,4096]{1,0}</text>
+</a>
+</g>
+</g>
+<!-- 862786704&#45;&gt;860932800 -->
+<g id="edge2" class="edge">
+<title>862786704&#45;&gt;860932800</title>
+<g id="a_edge2"><a xlink:title="param_2.745 &#45;&gt; broadcast_in_dim.94.3">
+<path fill="none" stroke="black" d="M342.69,-510.3C340.24,-497.68 336.83,-480.05 333.81,-464.47"/>
+<polygon fill="black" stroke="black" points="337.32,-464.23 331.98,-455.07 330.45,-465.56 337.32,-464.23"/>
+</a>
+</g>
+</g>
+<!-- 862699024 -->
+<g id="node13" class="node">
+<title>862699024</title>
+<g id="a_node13"><a xlink:title="jit(solve)/while/body/vmap(jit(_where))/select_n">
+<polygon fill="white" stroke="#9e9e9e" points="343.62,-353.37 94.38,-353.37 94.38,-303.37 343.62,-303.37 343.62,-353.37"/>
+<text xml:space="preserve" text-anchor="start" x="168" y="-337.07" font-family="Times,serif" font-weight="bold" font-size="14.00">select_n.29.3</text>
+<text xml:space="preserve" text-anchor="start" x="143.62" y="-323.07" font-family="Times,serif" font-size="14.00">f32[4096,4096]{1,0}</text>
+<text xml:space="preserve" text-anchor="start" x="102.38" y="-309.07" font-family="Times,serif" font-weight="bold" font-size="14.00">operand 2</text>
+<text xml:space="preserve" text-anchor="start" x="181.12" y="-309.07" font-family="Times,serif" font-size="14.00"> = f32[4096,4096] inf</text>
+</a>
+</g>
+</g>
+<!-- 860932800&#45;&gt;862699024 -->
+<g id="edge12" class="edge">
+<title>860932800&#45;&gt;862699024</title>
+<g id="a_edge12"><a xlink:title="broadcast_in_dim.94.3 &#45;&gt; select_n.29.3">
+<path fill="none" stroke="black" d="M300.03,-402.89C286.13,-390.29 269.02,-374.76 254.11,-361.23"/>
+<polygon fill="black" stroke="black" points="256.51,-358.68 246.75,-354.55 251.81,-363.87 256.51,-358.68"/>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="264.73" y="-354.78" font-family="Times,serif" font-size="14.00">0</text>
+</g>
+<!-- 862800096 -->
+<g id="node7" class="node">
+<title>862800096</title>
+<g id="a_node7"><a xlink:title="jit(solve)/while/body/vmap()/sub">
+<polygon fill="#fff9c4" stroke="#cbc693" points="421.88,-739.37 228.12,-739.37 228.12,-675.37 421.88,-675.37 421.88,-739.37"/>
+<text xml:space="preserve" text-anchor="start" x="291.62" y="-723.07" font-family="Times,serif" font-weight="bold" font-size="14.00">sub.36.7</text>
+<text xml:space="preserve" text-anchor="start" x="289.75" y="-709.07" font-family="Times,serif" font-size="14.00">broadcast</text>
+<text xml:space="preserve" text-anchor="start" x="258.25" y="-695.07" font-family="Times,serif" font-size="14.00">dimensions={1,2}</text>
+<text xml:space="preserve" text-anchor="start" x="236.12" y="-681.07" font-family="Times,serif" font-size="14.00">f32[4096,4096,2]{2,1,0}</text>
+</a>
+</g>
+</g>
+<!-- 862711168&#45;&gt;862800096 -->
+<g id="edge4" class="edge">
+<title>862711168&#45;&gt;862800096</title>
+<g id="a_edge4"><a xlink:title="param_1.1124 &#45;&gt; sub.36.7">
+<path fill="none" stroke="black" d="M325,-774.97C325,-767.96 325,-759.55 325,-751.1"/>
+<polygon fill="black" stroke="black" points="328.5,-751.19 325,-741.19 321.5,-751.19 328.5,-751.19"/>
+</a>
+</g>
+</g>
+<!-- 862714224 -->
+<g id="node10" class="node">
+<title>862714224</title>
+<g id="a_node10"><a xlink:title="jit(solve)/while/body/vmap()/sub">
+<polygon fill="white" stroke="#9e9e9e" points="224.88,-639.37 31.12,-639.37 31.12,-589.37 224.88,-589.37 224.88,-639.37"/>
+<text xml:space="preserve" text-anchor="start" x="94.62" y="-623.07" font-family="Times,serif" font-weight="bold" font-size="14.00">sub.40.7</text>
+<text xml:space="preserve" text-anchor="start" x="98" y="-609.07" font-family="Times,serif" font-size="14.00">subtract</text>
+<text xml:space="preserve" text-anchor="start" x="39.12" y="-595.07" font-family="Times,serif" font-size="14.00">f32[4096,4096,2]{2,1,0}</text>
+</a>
+</g>
+</g>
+<!-- 862800096&#45;&gt;862714224 -->
+<g id="edge7" class="edge">
+<title>862800096&#45;&gt;862714224</title>
+<g id="a_edge7"><a xlink:title="sub.36.7 &#45;&gt; sub.40.7">
+<path fill="none" stroke="black" d="M256.93,-674.93C235.62,-665.08 212.2,-654.26 191.23,-644.58"/>
+<polygon fill="black" stroke="black" points="192.76,-641.43 182.21,-640.42 189.83,-647.79 192.76,-641.43"/>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="200.84" y="-635.03" font-family="Times,serif" font-size="14.00">0</text>
+</g>
+<!-- 862713536 -->
+<g id="node9" class="node">
+<title>862713536</title>
+<g id="a_node9"><a xlink:title="jit(solve)/while/body/vmap()/sub">
+<polygon fill="#fff9c4" stroke="#cbc693" points="209.88,-739.37 16.12,-739.37 16.12,-675.37 209.88,-675.37 209.88,-739.37"/>
+<text xml:space="preserve" text-anchor="start" x="79.62" y="-723.07" font-family="Times,serif" font-weight="bold" font-size="14.00">sub.39.7</text>
+<text xml:space="preserve" text-anchor="start" x="77.75" y="-709.07" font-family="Times,serif" font-size="14.00">broadcast</text>
+<text xml:space="preserve" text-anchor="start" x="46.25" y="-695.07" font-family="Times,serif" font-size="14.00">dimensions={0,2}</text>
+<text xml:space="preserve" text-anchor="start" x="24.12" y="-681.07" font-family="Times,serif" font-size="14.00">f32[4096,4096,2]{2,1,0}</text>
+</a>
+</g>
+</g>
+<!-- 862712480&#45;&gt;862713536 -->
+<g id="edge6" class="edge">
+<title>862712480&#45;&gt;862713536</title>
+<g id="a_edge6"><a xlink:title="param_0.838 &#45;&gt; sub.39.7">
+<path fill="none" stroke="black" d="M113,-774.97C113,-767.96 113,-759.55 113,-751.1"/>
+<polygon fill="black" stroke="black" points="116.5,-751.19 113,-741.19 109.5,-751.19 116.5,-751.19"/>
+</a>
+</g>
+</g>
+<!-- 862713536&#45;&gt;862714224 -->
+<g id="edge8" class="edge">
+<title>862713536&#45;&gt;862714224</title>
+<g id="a_edge8"><a xlink:title="sub.39.7 &#45;&gt; sub.40.7">
+<path fill="none" stroke="black" d="M118.16,-675.05C119.44,-667.32 120.81,-658.97 122.12,-651.04"/>
+<polygon fill="black" stroke="black" points="125.55,-651.78 123.72,-641.34 118.64,-650.64 125.55,-651.78"/>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="129.36" y="-654.43" font-family="Times,serif" font-size="14.00">1</text>
+</g>
+<!-- 862715056 -->
+<g id="node11" class="node">
+<title>862715056</title>
+<g id="a_node11"><a xlink:title="jit(solve)/while/body/vmap()/integer_pow">
+<polygon fill="white" stroke="#9e9e9e" points="224.88,-553.37 31.12,-553.37 31.12,-503.37 224.88,-503.37 224.88,-553.37"/>
+<text xml:space="preserve" text-anchor="start" x="66.88" y="-537.07" font-family="Times,serif" font-weight="bold" font-size="14.00">integer_pow.2.5</text>
+<text xml:space="preserve" text-anchor="start" x="98.38" y="-523.07" font-family="Times,serif" font-size="14.00">multiply</text>
+<text xml:space="preserve" text-anchor="start" x="39.12" y="-509.07" font-family="Times,serif" font-size="14.00">f32[4096,4096,2]{2,1,0}</text>
+</a>
+</g>
+</g>
+<!-- 862714224&#45;&gt;862715056 -->
+<g id="edge9" class="edge">
+<title>862714224&#45;&gt;862715056</title>
+<g id="a_edge9"><a xlink:title="sub.40.7 &#45;&gt; integer_pow.2.5">
+<path fill="none" stroke="black" d="M121.81,-589.08C121.31,-581.59 121.14,-573.18 121.32,-565.09"/>
+<polygon fill="black" stroke="black" points="124.81,-565.27 121.75,-555.13 117.82,-564.96 124.81,-565.27"/>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="129.47" y="-567.42" font-family="Times,serif" font-size="14.00">0</text>
+</g>
+<!-- 862714224&#45;&gt;862715056 -->
+<g id="edge10" class="edge">
+<title>862714224&#45;&gt;862715056</title>
+<g id="a_edge10"><a xlink:title="sub.40.7 &#45;&gt; integer_pow.2.5">
+<path fill="none" stroke="black" d="M134.19,-589.08C134.69,-581.59 134.86,-573.18 134.68,-565.09"/>
+<polygon fill="black" stroke="black" points="138.18,-564.96 134.25,-555.13 131.19,-565.27 138.18,-564.96"/>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="143.42" y="-566.68" font-family="Times,serif" font-size="14.00">1</text>
+</g>
+<!-- 862715984 -->
+<g id="node12" class="node">
+<title>862715984</title>
+<g id="a_node12"><a xlink:title="jit(solve)/while/body/vmap()/reduce_sum">
+<polygon fill="#e1bee7" stroke="#af8eb5" points="213.25,-467.37 42.75,-467.37 42.75,-389.37 213.25,-389.37 213.25,-467.37"/>
+<text xml:space="preserve" text-anchor="start" x="61.62" y="-451.07" font-family="Times,serif" font-weight="bold" font-size="14.00">reduce_sum.30.5</text>
+<text xml:space="preserve" text-anchor="start" x="50.75" y="-437.07" font-family="Times,serif" font-size="14.00">Subcomputation: </text>
+<text xml:space="preserve" text-anchor="start" x="176.75" y="-437.07" font-family="Times,serif" font-weight="bold" font-size="14.00">add</text>
+<text xml:space="preserve" text-anchor="start" x="68" y="-423.07" font-family="Times,serif" font-size="14.00">dimensions={2}</text>
+<text xml:space="preserve" text-anchor="start" x="52.62" y="-409.07" font-family="Times,serif" font-size="14.00">f32[4096,4096]{1,0}</text>
+<text xml:space="preserve" text-anchor="start" x="54.5" y="-395.07" font-family="Times,serif" font-weight="bold" font-size="14.00">operand 1</text>
+<text xml:space="preserve" text-anchor="start" x="133.25" y="-395.07" font-family="Times,serif" font-size="14.00"> = f32[] 0</text>
+</a>
+</g>
+</g>
+<!-- 862715056&#45;&gt;862715984 -->
+<g id="edge11" class="edge">
+<title>862715056&#45;&gt;862715984</title>
+<g id="a_edge11"><a xlink:title="integer_pow.2.5 &#45;&gt; reduce_sum.30.5">
+<path fill="none" stroke="black" d="M128,-502.89C128,-495.57 128,-487.25 128,-478.92"/>
+<polygon fill="black" stroke="black" points="131.5,-479.15 128,-469.15 124.5,-479.15 131.5,-479.15"/>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="136.45" y="-481.08" font-family="Times,serif" font-size="14.00">0</text>
+</g>
+<!-- 862715984&#45;&gt;862699024 -->
+<g id="edge13" class="edge">
+<title>862715984&#45;&gt;862699024</title>
+<g id="a_edge13"><a xlink:title="reduce_sum.30.5 &#45;&gt; select_n.29.3">
+<path fill="none" stroke="black" d="M163.7,-388.92C172,-379.99 180.74,-370.57 188.77,-361.93"/>
+<polygon fill="black" stroke="black" points="191.25,-364.4 195.49,-354.69 186.12,-359.64 191.25,-364.4"/>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="190.38" y="-367.94" font-family="Times,serif" font-size="14.00">1</text>
+</g>
+<!-- 862699792 -->
+<g id="node14" class="node">
+<title>862699792</title>
+<g id="a_node14"><a xlink:title="jit(solve)/while/body/vmap()/reduce_min">
+<polygon fill="#e1bee7" stroke="#af8eb5" points="305.38,-267.37 132.62,-267.37 132.62,-189.37 305.38,-189.37 305.38,-267.37"/>
+<text xml:space="preserve" text-anchor="start" x="154.12" y="-251.07" font-family="Times,serif" font-weight="bold" font-size="14.00">reduce_min.14.3</text>
+<text xml:space="preserve" text-anchor="start" x="140.62" y="-237.07" font-family="Times,serif" font-size="14.00">Subcomputation: </text>
+<text xml:space="preserve" text-anchor="start" x="266.62" y="-237.07" font-family="Times,serif" font-weight="bold" font-size="14.00">min</text>
+<text xml:space="preserve" text-anchor="start" x="159" y="-223.07" font-family="Times,serif" font-size="14.00">dimensions={1}</text>
+<text xml:space="preserve" text-anchor="start" x="184.12" y="-209.07" font-family="Times,serif" font-size="14.00">f32[4096]</text>
+<text xml:space="preserve" text-anchor="start" x="140.62" y="-195.07" font-family="Times,serif" font-weight="bold" font-size="14.00">operand 1</text>
+<text xml:space="preserve" text-anchor="start" x="219.38" y="-195.07" font-family="Times,serif" font-size="14.00"> = f32[] inf</text>
+</a>
+</g>
+</g>
+<!-- 862699024&#45;&gt;862699792 -->
+<g id="edge14" class="edge">
+<title>862699024&#45;&gt;862699792</title>
+<g id="a_edge14"><a xlink:title="select_n.29.3 &#45;&gt; reduce_min.14.3">
+<path fill="none" stroke="black" d="M219,-302.89C219,-295.57 219,-287.25 219,-278.92"/>
+<polygon fill="black" stroke="black" points="222.5,-279.15 219,-269.15 215.5,-279.15 222.5,-279.15"/>
+</a>
+</g>
+<text xml:space="preserve" text-anchor="middle" x="227.45" y="-281.08" font-family="Times,serif" font-size="14.00">0</text>
+</g>
+<!-- 862701920 -->
+<g id="node15" class="node">
+<title>862701920</title>
+<g id="a_node15"><a xlink:title="jit(solve)/while/body/vmap()/sqrt">
+<polygon fill="white" stroke="#9e9e9e" points="261.88,-153.37 176.12,-153.37 176.12,-117.37 261.88,-117.37 261.88,-153.37"/>
+<text xml:space="preserve" text-anchor="start" x="188.62" y="-137.07" font-family="Times,serif" font-weight="bold" font-size="14.00">sqrt.8.1</text>
+<text xml:space="preserve" text-anchor="start" x="184.12" y="-123.07" font-family="Times,serif" font-size="14.00">f32[4096]</text>
+</a>
+</g>
+</g>
+<!-- 862699792&#45;&gt;862701920 -->
+<g id="edge15" class="edge">
+<title>862699792&#45;&gt;862701920</title>
+<g id="a_edge15"><a xlink:title="reduce_min.14.3 &#45;&gt; sqrt.8.1">
+<path fill="none" stroke="black" d="M219,-189.04C219,-181.11 219,-172.87 219,-165.33"/>
+<polygon fill="black" stroke="black" points="222.5,-165.37 219,-155.37 215.5,-165.37 222.5,-165.37"/>
+</a>
+</g>
+</g>
+<!-- cluster_863001552 -->
+<g id="node16" class="node">
+<title>cluster_863001552</title>
+<g id="a_node16"><a xlink:title=" ">
+<ellipse fill="#bcaaa4" stroke="#8c7b75" cx="219" cy="-40.69" rx="40.69" ry="40.69"/>
+<text xml:space="preserve" text-anchor="start" x="198" y="-35.81" font-family="Times,serif" font-size="14.00">ROOT</text>
+</a>
+</g>
+</g>
+<!-- 862701920&#45;&gt;cluster_863001552 -->
+<g id="edge16" class="edge">
+<title>862701920&#45;&gt;cluster_863001552</title>
+<g id="a_edge16"><a xlink:title=" ">
+<path fill="none" stroke="black" d="M219,-116.94C219,-110.01 219,-101.65 219,-93.05"/>
+<polygon fill="black" stroke="black" points="222.5,-93.23 219,-83.23 215.5,-93.23 222.5,-93.23"/>
+</a>
+</g>
+</g>
+</g>
+</svg>

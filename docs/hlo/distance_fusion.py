@@ -7,12 +7,20 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import argparse
 
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
+parser = argparse.ArgumentParser()
+parser.add_argument('--style', choices=('default', 'dark', 'paper'), default='default')
+style = parser.parse_args().style
+dark = style == 'dark'
+bg = '#101820' if dark else 'white'
+fg = '#e7eef6' if dark else '#172330'
+plt.rcParams.update({'text.color': fg, 'axes.titlecolor': fg, 'font.family': 'monospace' if style == 'paper' else 'sans-serif'})
 OUT = Path(__file__).resolve().parent
 PAT = re.compile(r'^\s*(?:ROOT )?%?([\w.-]+) = (.*?) ([\w-]+)\(([^)]*)\)')
 
@@ -45,7 +53,7 @@ after = instructions(after_text[start:end])
 for item in after.values():
     item['external'] = item['op'] == 'parameter'
 
-fig, axes = plt.subplots(1, 2, figsize=(19, 21), facecolor='white')
+fig, axes = plt.subplots(1, 2, figsize=(19, 21), facecolor=bg)
 fig.suptitle('Nearest-particle distance: actual HLO dependency graphs', fontsize=21, y=.985)
 fig.text(.5, .96, '4,096 walks × 4,096 particles × 2 coordinates · float32 · edges are HLO operands', ha='center', fontsize=12)
 manifest = {}
@@ -77,14 +85,14 @@ for ax, nodes, title, filename in zip(axes, (before, after),
                 continue
             sx, sy = positions[arg]
             ax.annotate('', xy=(x, y+height/2), xytext=(sx, sy-height/2),
-                        arrowprops=dict(arrowstyle='->', color='#68788a', lw=.9), zorder=1)
+                        arrowprops=dict(arrowstyle='->', color='#91a9c1' if dark else '#68788a', lw=.9), zorder=1)
             dot.append(f'"{arg}" -> "{name}";')
             edges.append([arg, name])
         shape = re.sub(r'\{[^}]*\}', '', item['shape'])
         label = f"{name}\n{item['op']}\n{shape}"
-        color = '#e9edf2' if item.get('external') else '#dcecff'
+        color = ('#283440' if item.get('external') else '#193f58') if dark else ('#f0f0f0' if item.get('external') else ('white' if style == 'paper' else '#dcecff'))
         ax.add_patch(FancyBboxPatch((x-width/2, y-height/2), width, height,
-                     boxstyle='round,pad=0.006', facecolor=color, edgecolor='#55718e', zorder=2))
+                     boxstyle='square,pad=0.006' if style == 'paper' else 'round,pad=0.006', facecolor=color, edgecolor='#55718e', zorder=2))
         ax.text(x, y, label, ha='center', va='center', fontsize=7.5, zorder=3)
         dot.append(f'"{name}" [label={json.dumps(label)}];')
     dot.append('}')
@@ -100,7 +108,7 @@ fig.text(.5, .025,
          ha='center', fontsize=11, linespacing=1.6)
 fig.subplots_adjust(top=.91, bottom=.08, left=.025, right=.975, wspace=.12)
 for ext in ('svg', 'png'):
-    fig.savefig(OUT / f'distance-fusion.{ext}', dpi=150, facecolor='white')
+    fig.savefig(OUT / f"distance-fusion{'' if style == 'default' else '-' + style}.{ext}", dpi=150, facecolor=bg)
 manifest['inputs'] = {name:hashlib.sha256((OUT/name).read_bytes()).hexdigest()
                       for name in ('jax-before.hlo', 'jax-optimized.hlo')}
 (OUT / 'distance-fusion.json').write_text(json.dumps(manifest, indent=2)+'\n')

@@ -66,12 +66,21 @@ for measurements, telemetry and limitations.
 ## HLO fusion
 
 XLA fuses the nearest-particle distance calculation into one `kInput` fusion.
-The graphs below are generated from the saved GPU HLO: instruction names,
-shapes, and operand edges are extracted directly from the compiler dumps.
+The graphs below use XLA’s native renderer on distance subgraphs extracted
+from the saved GPU HLO.
 The left panel shows the distance subgraph before optimization; the right
 expands the actual `%fused_reduce.1` computation after optimization.
 
-![Actual HLO dependency graphs before optimization and inside the distance fusion](docs/hlo/distance-fusion.png)
+<table>
+  <tr>
+    <th>Before optimization</th>
+    <th>After optimization</th>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/hlo/distance-native-before.svg"><img src="docs/hlo/distance-native-before.png" alt="Native XLA graph of the distance calculation before optimization" width="100%"></a></td>
+    <td width="50%"><a href="docs/hlo/distance-native-after.svg"><img src="docs/hlo/distance-native-after.png" alt="Native XLA graph of the optimized distance fusion" width="100%"></a></td>
+  </tr>
+</table>
 
 The fused computation includes subtraction, squaring, coordinate summation,
 masking, minimum reduction, and square root. Its logical
@@ -79,9 +88,8 @@ masking, minimum reduction, and square root. Its logical
 the fusion rather than becoming a separate output buffer between operations.
 The before graph is compiler IR; its nodes do not imply separate GPU launches.
 
-Open the [SVG](docs/hlo/distance-fusion.svg) to zoom in. The
-[generator](docs/hlo/distance_fusion.py), extracted
-[instructions and edges](docs/hlo/distance-fusion.json), and Graphviz sources
-([before](docs/hlo/distance-before.dot), [fused](docs/hlo/distance-fused.dot))
-are included. Full compiler dumps: [before optimization](docs/hlo/jax-before.hlo)
-and [after optimization](docs/hlo/jax-optimized.hlo).
+Click either image to open its SVG and zoom in. Native Graphviz sources:
+[before](docs/hlo/distance-native-before.dot) and
+[after](docs/hlo/distance-native-after.dot). Full compiler dumps:
+[before optimization](docs/hlo/jax-before.hlo) and
+[after optimization](docs/hlo/jax-optimized.hlo).
