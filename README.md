@@ -21,6 +21,23 @@ uv run --extra render dielectric-breakdown --steps 1536 --eta 0.8 --seed 7 \
 Use a `.json` output filename to save cluster data and `dielectric-render` to
 render that file again later. Glow scales with output resolution.
 
+### Electrode layouts
+
+Choose a layout with `--geometry`. Each works in 2D and 3D.
+
+| Layout | Electrodes |
+| --- | --- |
+| `radial` (default) | Central seed and a surrounding circle or sphere |
+| `strike` | One seed facing a ground plane below |
+| `tree` | One seed facing a plane above |
+| `spark` | One seed facing a small, diagonally offset target |
+| `multi` | Three seeds sharing a ground plane below |
+
+```sh
+uv run --extra render dielectric-breakdown --geometry strike --eta 2 \
+  --steps 768 --outer-radius 128 --walkers 64 --no-warmup --output strike.png
+```
+
 ### NVIDIA GPU setup
 
 On Linux, install the project's CUDA 13 and PNG dependencies with uv. CUDA 13
@@ -40,8 +57,8 @@ uv run --extra cuda --extra render dielectric-breakdown --steps 1536 --eta 0.8 -
 Particles have continuous positions and recorded parent bonds. Each step proposes
 new centers at contact distance in random isotropic directions, rejects overlaps,
 and estimates the Laplace potential at valid centers using **walk on spheres**.
-The conducting cluster is a union of disks at potential zero, inside an outer
-circle at potential one. Growth is sampled with weights `potential ** eta`.
+The conducting cluster is a union of disks at potential zero. The target
+electrode is at potential one. Growth is sampled with weights `potential ** eta`.
 No coordinate smoothing or cosmetic jitter is used for rendering.
 
 This is a finite-particle approximation to off-lattice DBM: the potential at a new
@@ -53,8 +70,9 @@ DBM sampler. The field estimator follows the Dirichlet walk-on-spheres method in
 Tests compare its values with analytic concentric-circle and concentric-sphere
 solutions.
 
-`--particle-radius 1` sets the physical scale; `--outer-radius 64` sets the outer
-electrode radius. Increasing `--candidates` (default 64) and `--walkers` (default
+`--particle-radius 1` sets the physical scale. `--outer-radius 64` sets the
+distance from the origin to the target electrode, or to the center of the spark
+target. Increasing `--candidates` (default 64) and `--walkers` (default
 32 per candidate) improves sampling at a computational cost. `--epsilon 0.01`
 sets the absolute boundary stopping distance; `--max-hops 128` limits each walk.
 Unfinished walks contribute zero; their fractions are saved in JSON and reported
@@ -63,16 +81,15 @@ total field error. Check sensitivity to all four sampling parameters before
 using the result quantitatively. Increasing walkers is particularly important
 for strongly screened regions and larger eta.
 
-Growth stops at the requested particle capacity, within three particle radii of
-the outer electrode, or if `--max-proposals 8` proposal batches fail to produce a
+Growth stops at the requested step limit, within three particle radii of the
+target electrode, or if `--max-proposals 8` proposal batches fail to produce a
 positive sampled weight. The latter is a sampling failure, not physical arrest.
 JSON records the exact positions, parents, selected potential estimates, sampling
 settings, and diagnostics. The renderer uses these bonds directly. Branch width
 is a fraction of particle diameter.
 
-Use `--dimensions 3` for the same algorithm with balls in a spherical domain.
-For the larger escape probabilities in 3D, some walks can take longer to finish;
-increase `--max-hops` (for example to 512) if unresolved fractions are nonzero.
+Use `--dimensions 3` for the same algorithm with balls and 3D electrodes.
+If a run reports unfinished walks, increase `--max-hops` (for example to 512).
 All simulation work uses standard JAX operations: `jit`/`scan` for growth,
 `while_loop` for walks, and `vmap` for distance queries or independent simulations.
 Positions use fixed-capacity arrays. Distance queries currently check every
@@ -101,9 +118,9 @@ ty check
 The renderer bins projected parent bonds into 32×32 tiles on the CPU. JAX draws
 occupied tiles in batches, antialiases the strokes, and applies glow across the
 image. Pillow writes the PNG. 3D clusters use an angled orthographic projection.
-Use `--palette mako` (default), `--palette rocket`, or `--palette icefire` to
-color branches by distance from the seed. The gradients are adapted for a black
-background. [Seaborn color palettes](https://seaborn.pydata.org/tutorial/color_palettes.html)
+Use `--palette mako` (default), `--palette rocket`, `--palette magma`, or
+`--palette viridis` to color branches by distance from their seed. The gradients
+are sampled for drawing on a black background. [Seaborn color palettes](https://seaborn.pydata.org/tutorial/color_palettes.html) · [Matplotlib colormaps](https://matplotlib.org/stable/users/explain/colors/colormaps.html#sequential)
 Adjust `--resolution 1024`, `--width 0.22`, `--supersample 2`, or `--glow 0.2`
 to change the output. The renderer uses JAX's default device. To force CPU
 rendering, set `JAX_PLATFORMS=cpu` before running the command.

@@ -72,6 +72,47 @@ class OffLatticeTests(unittest.TestCase):
         self.assertEqual(estimate.potential.tolist(), [0, 1, 0])
         self.assertEqual(estimate.unresolved.tolist(), [0, 0, 1])
 
+    def test_directional_geometry_boundary_values(self):
+        state = dbm.initialize(1)
+        strike_queries = jnp.array(
+            [[0, 0], [0, -16], [0, 4], [16, -8], [2, -2]], dtype=jnp.float32
+        )
+        for geometry, queries in (
+            ("strike", strike_queries),
+            ("tree", strike_queries * jnp.array([1, -1])),
+            ("multi", strike_queries),
+            ("spark", jnp.array([[0, 0], [9.6, -12.8], [-32, 0], [32, 0], [2, -2]])),
+        ):
+            with self.subTest(geometry=geometry):
+                estimate = dbm.estimate_potential(
+                    state.positions,
+                    state.count,
+                    queries,
+                    state.key,
+                    geometry=geometry,
+                    outer_radius=16.0,
+                    walkers=1,
+                    max_hops=0,
+                )
+                self.assertEqual(estimate.potential.tolist(), [0, 1, 0, 0, 0])
+                self.assertEqual(estimate.unresolved.tolist(), [0, 0, 0, 0, 1])
+
+    def test_multi_grows_from_three_seeds(self):
+        initial = dbm.initialize(7, dimensions=3, geometry="multi", outer_radius=20.0)
+        final, history = dbm.simulate(
+            initial,
+            steps=4,
+            geometry="multi",
+            outer_radius=20.0,
+            eta=0.0,
+            candidates=16,
+            walkers=1,
+        )
+        self.assertEqual(int(history.added.sum()), 4)
+        self.assertEqual(final.positions[:3, 0].tolist(), [-10, 0, 10])
+        self.assertEqual(final.parents[:3].tolist(), [-1, -1, -1])
+        self.assertTrue(bool(jnp.all(final.parents[3:] >= 0)))
+
     def test_growth_records_touching_nonoverlapping_particles(self):
         initial = dbm.initialize(17, seed=3)
         options = {"steps": 16, "candidates": 16, "walkers": 16, "max_hops": 128}

@@ -28,7 +28,8 @@ class RenderTests(unittest.TestCase):
         for palette, midpoint in (
             ("mako", (52, 135, 166)),
             ("rocket", (218, 41, 73)),
-            ("icefire", (48, 43, 49)),
+            ("magma", (210, 66, 111)),
+            ("viridis", (33, 145, 140)),
         ):
             with self.subTest(palette=palette):
                 pixels = rasterize(
@@ -63,6 +64,15 @@ class RenderTests(unittest.TestCase):
             particle_geometry(positions, [-1, 2, 0], 1.0)
         with self.assertRaises(ValueError):
             particle_geometry(positions * 2, [-1, 0, 1], 1.0)
+
+    def test_multiple_seed_geometry_renders_an_isolated_seed(self):
+        positions = [[-4, 0], [4, 0], [-2, 0]]
+        parents = [-1, -1, 0]
+        _, edges = particle_geometry(positions, parents, 1.0)
+        self.assertEqual(edges.tolist(), [[0, 2]])
+        pixels = rasterize(positions, parents, resolution=120, glow=0)
+        np.testing.assert_array_equal(pixels[60, 100], (48, 32, 64))
+        self.assertGreater(int(pixels[60, 25, 2]), 0)
 
 
 if __name__ == "__main__":

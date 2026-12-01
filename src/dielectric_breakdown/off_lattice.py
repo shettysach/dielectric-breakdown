@@ -1,7 +1,7 @@
 """Off-lattice particle DBM with a walk-on-spheres Laplace estimator.
 
 The cluster is a union of touching disks (2D) or balls (3D), held at zero
-potential inside an outer circle/sphere held at one. Candidate particle centers
+potential. The target electrode is held at one. Candidate particle centers
 are sampled continuously at contact distance. Their finite-offset potentials
 approximate the local growth field. Monte Carlo estimates raised to eta introduce
 sampling bias; this is a prototype, not an exact continuum DBM sampler.
@@ -13,6 +13,8 @@ from typing import NamedTuple
 import jax
 import jax.numpy as jnp
 from jax import lax
+
+GEOMETRIES = ("radial", "strike", "tree", "spark", "multi")
 
 
 class State(NamedTuple):
@@ -36,15 +38,27 @@ class History(NamedTuple):
     proposal_batches: jax.Array
 
 
-def initialize(capacity, dimensions=2, seed=0):
-    if capacity < 1 or dimensions not in (2, 3):
-        raise ValueError("Require capacity >= 1 and dimensions 2 or 3.")
+def seed_count(geometry):
+    if geometry not in GEOMETRIES:
+        raise ValueError(f"Unknown electrode geometry {geometry!r}.")
+    return 3 if geometry == "multi" else 1
+
+
+def initialize(capacity, dimensions=2, seed=0, *, geometry="radial", outer_radius=64.0):
+    count = seed_count(geometry)
+    if capacity < count or dimensions not in (2, 3):
+        raise ValueError(f"Require capacity >= {count} and dimensions 2 or 3.")
+    positions = jnp.zeros((capacity, dimensions), dtype=jnp.float32)
+    if geometry == "multi":
+        positions = positions.at[:count, 0].set(
+            outer_radius * jnp.array([-0.5, 0, 0.5])
+        )
     return State(
-        jnp.zeros((capacity, dimensions), dtype=jnp.float32),
+        positions,
         jnp.full(capacity, -1, dtype=jnp.int32),
-        jnp.int32(1),
+        jnp.int32(count),
         jax.random.key(seed),
-        jnp.array(capacity > 1),
+        jnp.array(capacity > count),
     )
 
 
@@ -85,6 +99,30 @@ def active_cluster_distance(points, positions, count, active):
     return lax.fori_loop(0, batches, batch, jnp.full(len(points), jnp.inf))
 
 
+def _electrode_clearances(points, outer_radius, particle_radius, geometry):
+    """Return distances to the unit-voltage target and zero-voltage enclosure."""
+    if geometry == "radial":
+        return outer_radius - jnp.linalg.norm(points, axis=-1), jnp.inf
+    if geometry == "spark":
+        target = jnp.zeros(points.shape[-1], dtype=points.dtype)
+        target = target.at[:2].set(outer_radius * jnp.array([0.6, -0.8]))
+        target_radius = jnp.maximum(particle_radius, 0.1 * outer_radius)
+        return (
+            jnp.linalg.norm(points - target, axis=-1) - target_radius,
+            outer_radius - jnp.linalg.norm(points - target / 2, axis=-1),
+        )
+    if geometry not in ("strike", "tree", "multi"):
+        raise ValueError(f"Unknown electrode geometry {geometry!r}.")
+    forward = points[..., 1] if geometry == "tree" else -points[..., 1]
+    lateral = jnp.abs(points[..., 0])
+    if points.shape[-1] == 3:
+        lateral = jnp.maximum(lateral, jnp.abs(points[..., 2]))
+    back_wall = jnp.maximum(4 * particle_radius, 0.08 * outer_radius)
+    return outer_radius - forward, jnp.minimum(
+        back_wall + forward, outer_radius - lateral
+    )
+
+
 def estimate_potential(
     positions,
     count,
@@ -93,11 +131,12 @@ def estimate_potential(
     *,
     particle_radius=1.0,
     outer_radius=64.0,
+    geometry="radial",
     walkers=32,
     max_hops=128,
     epsilon=0.01,
 ):
-    """Estimate P(hit outer boundary before cluster) at each query.
+    """Estimate the probability of hitting the target before a zero-voltage boundary.
 
     epsilon is in position units. Unfinished walks contribute zero, so truncation
     gives a lower estimate; `unresolved` bounds the missing fraction per query.
@@ -109,7 +148,11 @@ def estimate_potential(
             active_cluster_distance(points, positions, count, status < 0)
             - particle_radius
         )
-        outer = outer_radius - jnp.linalg.norm(points, axis=-1)
+        outer, enclosure = _electrode_clearances(
+            points, outer_radius, particle_radius, geometry
+        )
+        if geometry != "radial":
+            inner = jnp.minimum(inner, enclosure)
         status = jnp.where((status < 0) & (inner <= epsilon), 0, status)
         status = jnp.where((status < 0) & (outer <= epsilon), 1, status)
         return status, jnp.maximum(jnp.minimum(inner, outer), 0)
@@ -137,7 +180,14 @@ def estimate_potential(
 
 @partial(
     jax.jit,
-    static_argnames=("steps", "candidates", "walkers", "max_hops", "max_proposals"),
+    static_argnames=(
+        "steps",
+        "geometry",
+        "candidates",
+        "walkers",
+        "max_hops",
+        "max_proposals",
+    ),
 )
 def simulate(
     state,
@@ -146,6 +196,7 @@ def simulate(
     eta=1.0,
     particle_radius=1.0,
     outer_radius=64.0,
+    geometry="radial",
     candidates=64,
     walkers=32,
     max_hops=128,
@@ -154,11 +205,28 @@ def simulate(
 ):
     """Grow sequentially, sampling isotropic contact proposals and phi**eta.
 
-    Use initialize(steps + 1) for a new run. Parameters must satisfy eta >= 0,
+    For a new run, give initialize capacity for both seeds and growth steps.
+    Use matching geometry and outer_radius values for both calls. Parameters must satisfy eta >= 0,
     0 < epsilon < particle_radius, outer_radius > 4 * particle_radius, and positive
     sample/iteration counts. Stop at capacity, near the electrode, or after
     max_proposals batches with no positive sampled growth weight.
     """
+
+    def inside_electrodes(points):
+        if geometry == "radial":
+            return jnp.linalg.norm(points, axis=-1) + particle_radius < outer_radius
+        target, enclosure = _electrode_clearances(
+            points, outer_radius, particle_radius, geometry
+        )
+        return jnp.minimum(target, enclosure) > particle_radius
+
+    def short_of_target(point):
+        if geometry == "radial":
+            return jnp.linalg.norm(point) + 3 * particle_radius < outer_radius
+        target, _ = _electrode_clearances(
+            point, outer_radius, particle_radius, geometry
+        )
+        return target > 3 * particle_radius
 
     def grow(state):
         def propose(carry):
@@ -171,7 +239,7 @@ def simulate(
             valid = (
                 cluster_distance(points, state.positions, state.count)
                 >= 2 * particle_radius * (1 - 1e-5)
-            ) & (jnp.linalg.norm(points, axis=-1) + particle_radius < outer_radius)
+            ) & inside_electrodes(points)
 
             def field(_):
                 # Invalid proposals start inside the seed and terminate immediately.
@@ -183,6 +251,7 @@ def simulate(
                     walk_key,
                     particle_radius=particle_radius,
                     outer_radius=outer_radius,
+                    geometry=geometry,
                     walkers=walkers,
                     max_hops=max_hops,
                     epsilon=epsilon,
@@ -227,9 +296,7 @@ def simulate(
             positions = state.positions.at[state.count].set(point)
             parents_out = state.parents.at[state.count].set(parents[chosen])
             count = state.count + 1
-            active = (count < len(positions)) & (
-                jnp.linalg.norm(point) + 3 * particle_radius < outer_radius
-            )
+            active = (count < len(positions)) & short_of_target(point)
             return State(
                 positions, parents_out, count, key, active
             ), estimate.potential[chosen]

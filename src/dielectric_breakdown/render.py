@@ -16,7 +16,7 @@ TILE_SIZE = 32
 TILE_BATCH = 32
 BONDS_PER_CHUNK = 16
 DEFAULT_PALETTE = "mako"
-# Seaborn-inspired stops adapted for thin strokes on black.
+# Sampled Seaborn and Matplotlib gradients for drawing on black.
 PALETTES = {
     "mako": (
         (48, 32, 64),
@@ -40,16 +40,27 @@ PALETTES = {
         (247, 174, 134),
         (249, 213, 189),
     ),
-    "icefire": (
-        (164, 214, 216),
-        (76, 157, 207),
-        (73, 94, 190),
-        (57, 57, 95),
-        (48, 43, 49),
-        (91, 45, 57),
-        (171, 49, 69),
-        (230, 101, 52),
-        (251, 185, 135),
+    "magma": (
+        (34, 17, 80),
+        (79, 18, 123),
+        (123, 35, 130),
+        (166, 49, 125),
+        (210, 66, 111),
+        (243, 101, 92),
+        (253, 152, 105),
+        (254, 204, 143),
+        (252, 253, 191),
+    ),
+    "viridis": (
+        (68, 1, 84),
+        (71, 45, 123),
+        (59, 82, 139),
+        (44, 114, 142),
+        (33, 145, 140),
+        (39, 173, 129),
+        (92, 200, 99),
+        (170, 220, 50),
+        (253, 231, 37),
     ),
 }
 
@@ -66,15 +77,14 @@ def particle_geometry(positions, parents, particle_radius):
         or parents.shape != (len(positions),)
         or parents[0] != -1
         or not np.issubdtype(parents.dtype, np.integer)
-        or np.any(parents[1:] < 0)
+        or np.any(parents[1:] < -1)
         or np.any(parents[1:] >= np.arange(1, len(positions)))
     ):
         raise ValueError(
-            "Expected finite 2D/3D positions and an earlier parent for every added particle."
+            "Expected finite 2D/3D positions and -1 for a seed or an earlier parent index."
         )
-    edges = np.column_stack((parents[1:], np.arange(1, len(positions)))).astype(
-        np.int32
-    )
+    children = np.flatnonzero(parents >= 0)
+    edges = np.column_stack((parents[children], children)).astype(np.int32)
     lengths = np.linalg.norm(positions[edges[:, 0]] - positions[edges[:, 1]], axis=1)
     if (
         not math.isfinite(particle_radius)
@@ -85,6 +95,15 @@ def particle_geometry(positions, parents, particle_radius):
             "Off-lattice bonds must connect touching particles of the recorded radius."
         )
     return positions, edges
+
+
+def _root_distances(positions, edges):
+    if len(edges) == len(positions) - 1:
+        return np.linalg.norm(positions - positions[0], axis=1)
+    roots = np.arange(len(positions))
+    for parent, child in edges:
+        roots[child] = roots[parent]
+    return np.linalg.norm(positions - positions[roots], axis=1)
 
 
 def _project(positions, resolution, particle_radius, width):
@@ -292,10 +311,12 @@ def rasterize(
         )
     positions, edges = particle_geometry(positions, parents, particle_radius)
     points, radius = _project(positions, resolution, particle_radius, width)
-    if len(edges) == 0:
-        edges = np.array([[0, 0]], dtype=np.int32)  # Draw the seed as a round dot.
+    radial = _root_distances(positions, edges)
+    attached = np.zeros(len(points), dtype=bool)
+    attached[edges.ravel()] = True
+    isolated = np.flatnonzero(~attached).astype(np.int32)
+    edges = np.concatenate((edges, np.column_stack((isolated, isolated))))
     starts, ends = points[edges[:, 0]], points[edges[:, 1]]
-    radial = np.linalg.norm(positions - positions[0], axis=1)
     shades = radial[edges].mean(axis=1) / max(float(radial.max()), 1.0)
     stops = jnp.linspace(0, 1, len(rgb_stops))
     colors = jax.vmap(jnp.interp, in_axes=(None, None, 1), out_axes=1)(
