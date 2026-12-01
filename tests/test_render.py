@@ -11,7 +11,7 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(points.tolist(), [[0, 0]])
         self.assertEqual(edges.shape, (0, 2))
         seed = rasterize([[0, 0]], [-1], resolution=33, glow=0)
-        self.assertGreater(int(seed[16, 16, 2]), 0)
+        np.testing.assert_array_equal(seed[16, 16], (48, 32, 64))
         coordinates = np.array([[0, 0, 0], [0, 2, 0], [0, 2, 2]])
         points, edges = particle_geometry(coordinates, [-1, 0, 1], 1.0)
         self.assertTrue(np.array_equal(points, coordinates))
@@ -21,15 +21,26 @@ class RenderTests(unittest.TestCase):
         self.assertGreater(int(pixels.max()), 0)
 
     def test_tiled_stroke_matches_reference_across_tile_boundary(self):
-        pixels = rasterize(
-            [[0, 0], [2, 0]], [-1, 0], resolution=65, supersample=1, glow=0
-        )
         y, x = np.indices((65, 65)) + 0.5
         # The ten-unit viewport centers this two-unit horizontal segment.
         distance = np.hypot(x - np.clip(x, 26, 39), y - 32.5)
         coverage = np.clip(0.22 * 6.5 + 0.5 - distance, 0, 1)
-        expected = np.rint(coverage[..., None] * (101, 102, 198)).astype(np.uint8)
-        np.testing.assert_array_equal(pixels, expected)
+        for palette, midpoint in (
+            ("mako", (52, 135, 166)),
+            ("rocket", (218, 41, 73)),
+            ("icefire", (48, 43, 49)),
+        ):
+            with self.subTest(palette=palette):
+                pixels = rasterize(
+                    [[0, 0], [2, 0]],
+                    [-1, 0],
+                    resolution=65,
+                    supersample=1,
+                    glow=0,
+                    palette=palette,
+                )
+                expected = np.rint(coverage[..., None] * midpoint).astype(np.uint8)
+                np.testing.assert_array_equal(pixels, expected)
 
     def test_crowded_tile_draws_bonds_in_later_chunks(self):
         positions = [(2 * index, 0) for index in range(41)]

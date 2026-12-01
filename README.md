@@ -9,7 +9,7 @@ uv run dielectric-breakdown --steps 256 --eta 1 --seed 7 --candidates 32 --no-wa
 uv run --extra render dielectric-render off-lattice.json --output off-lattice.png
 ```
 
-For a larger, finer example with the purple-to-blue gradient on black:
+For a larger, finer example with the default `mako` palette:
 
 ```sh
 uv run dielectric-breakdown --steps 1536 --eta 1 --seed 7 --outer-radius 192 --candidates 32 --walkers 32 --no-warmup --output off-lattice-large.json
@@ -17,6 +17,23 @@ uv run --extra render dielectric-render off-lattice-large.json --resolution 6144
 ```
 
 Glow scales with output resolution.
+
+### NVIDIA GPU setup
+
+On Linux, install the project's CUDA 13 and PNG dependencies with uv. CUDA 13
+requires an NVIDIA driver at version 580 or newer and a GPU with compute
+capability 7.5 or newer. [JAX installation guide](https://docs.jax.dev/en/latest/installation.html#nvidia-gpu)
+
+```sh
+uv sync --extra cuda --extra render
+uv run --extra cuda python -c 'import jax; print(jax.devices("cuda"))'
+JAX_PLATFORMS=cuda uv run --extra cuda --extra render dielectric-render off-lattice-large.json --resolution 6144 --output off-lattice-large.png
+```
+
+Use `JAX_PLATFORMS=cuda uv run --extra cuda dielectric-breakdown` with the
+simulation arguments above to grow the cluster on the GPU as well.
+
+### Model
 
 Particles have continuous positions and recorded parent bonds. Each step proposes
 new centers at contact distance in random isotropic directions, rejects overlaps,
@@ -59,8 +76,8 @@ All simulation work uses standard JAX operations: `jit`/`scan` for growth,
 Positions use fixed-capacity arrays. Distance queries currently check every
 particle, so large runs become expensive; no spatial acceleration is implemented.
 Finished field walks are skipped when batching distance queries.
-NVIDIA, AMD, and TPU benchmarking requires the appropriate JAX installation on
-each target. Only CPU execution has been checked here.
+AMD and TPU benchmarking require the appropriate JAX installation on each
+target. Only CPU execution has been checked here.
 
 Warmup is enabled by default, compiling and then running the entire simulation
 once before the timed run. For previews use `--no-warmup`, as above; leave warmup
@@ -82,10 +99,12 @@ ty check
 The renderer bins projected parent bonds into 32×32 tiles on the CPU. JAX draws
 occupied tiles in batches, antialiases the strokes, and applies glow across the
 image. Pillow writes the PNG. 3D clusters use an angled orthographic projection.
-The palette runs from medium-dark purple near the seed to medium-light blue at
-the tips. Adjust `--resolution 1024`, `--width 0.22`, `--supersample 2`, or
-`--glow 0.2` to change the output. The renderer uses JAX's default device. To
-force CPU rendering, set `JAX_PLATFORMS=cpu` before running the command.
+Use `--palette mako` (default), `--palette rocket`, or `--palette icefire` to
+color branches by distance from the seed. The gradients are adapted for a black
+background. [Seaborn color palettes](https://seaborn.pydata.org/tutorial/color_palettes.html)
+Adjust `--resolution 1024`, `--width 0.22`, `--supersample 2`, or `--glow 0.2`
+to change the output. The renderer uses JAX's default device. To force CPU
+rendering, set `JAX_PLATFORMS=cpu` before running the command.
 
 For in-process rendering, import `rasterize` from `dielectric_breakdown.render`
 and pass `state.positions[:count]` and `state.parents[:count]`, where `count`

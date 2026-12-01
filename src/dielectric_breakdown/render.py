@@ -15,13 +15,43 @@ from jax import lax
 TILE_SIZE = 32
 TILE_BATCH = 32
 BONDS_PER_CHUNK = 16
-PALETTE = (
-    (101, 56, 153),
-    (106, 75, 175),
-    (101, 102, 198),
-    (105, 137, 216),
-    (122, 175, 230),
-)
+DEFAULT_PALETTE = "mako"
+# Seaborn-inspired stops adapted for thin strokes on black.
+PALETTES = {
+    "mako": (
+        (48, 32, 64),
+        (62, 51, 101),
+        (64, 76, 145),
+        (55, 105, 159),
+        (52, 135, 166),
+        (54, 163, 172),
+        (71, 191, 174),
+        (124, 214, 176),
+        (192, 234, 205),
+    ),
+    "rocket": (
+        (56, 27, 65),
+        (93, 31, 82),
+        (136, 31, 92),
+        (179, 25, 88),
+        (218, 41, 73),
+        (239, 83, 63),
+        (245, 131, 91),
+        (247, 174, 134),
+        (249, 213, 189),
+    ),
+    "icefire": (
+        (164, 214, 216),
+        (76, 157, 207),
+        (73, 94, 190),
+        (57, 57, 95),
+        (48, 43, 49),
+        (91, 45, 57),
+        (171, 49, 69),
+        (230, 101, 52),
+        (251, 185, 135),
+    ),
+}
 
 
 def particle_geometry(positions, parents, particle_radius):
@@ -237,6 +267,7 @@ def rasterize(
     supersample=2,
     glow=0.2,
     particle_radius=1.0,
+    palette: str = DEFAULT_PALETTE,
 ):
     """Return an RGB uint8 JAX array from a cluster's active positions and parents."""
     if (
@@ -250,6 +281,11 @@ def rasterize(
         raise ValueError(
             "Require positive resolution, width and supersample, and finite glow >= 0."
         )
+    rgb_stops = PALETTES.get(palette)
+    if rgb_stops is None:
+        raise ValueError(
+            f"Unknown palette {palette!r}. Choose from {', '.join(PALETTES)}."
+        )
     positions, edges = particle_geometry(positions, parents, particle_radius)
     points, radius = _project(positions, resolution, particle_radius, width)
     if len(edges) == 0:
@@ -257,10 +293,9 @@ def rasterize(
     starts, ends = points[edges[:, 0]], points[edges[:, 1]]
     radial = np.linalg.norm(positions - positions[0], axis=1)
     shades = radial[edges].mean(axis=1) / max(float(radial.max()), 1.0)
-    palette = jnp.array(PALETTE, dtype=jnp.float32)
-    stops = jnp.linspace(0, 1, len(PALETTE))
+    stops = jnp.linspace(0, 1, len(rgb_stops))
     colors = jax.vmap(jnp.interp, in_axes=(None, None, 1), out_axes=1)(
-        shades, stops, palette
+        shades, stops, jnp.array(rgb_stops, dtype=jnp.float32)
     )
     starts_device, ends_device = jnp.asarray(starts), jnp.asarray(ends)
     side = (resolution + TILE_SIZE - 1) // TILE_SIZE
@@ -307,6 +342,12 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("pattern.png"))
     parser.add_argument("--resolution", type=int, default=1024)
     parser.add_argument(
+        "--palette",
+        choices=tuple(PALETTES),
+        default=DEFAULT_PALETTE,
+        help="Branch color palette, defaults to %(default)s",
+    )
+    parser.add_argument(
         "--width",
         type=float,
         default=0.22,
@@ -332,6 +373,7 @@ def main():
             supersample=args.supersample,
             glow=args.glow,
             particle_radius=data.get("particle_radius", 1.0),
+            palette=args.palette,
         )
     except (
         AttributeError,

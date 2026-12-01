@@ -7,3 +7,4 @@ dist/
 *.png
 *.json
 *.jpeg
+.direnv/
