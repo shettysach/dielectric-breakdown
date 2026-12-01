@@ -1,98 +1,114 @@
-# One-hour JAX and WoSX benchmark
+# Benchmark plan
 
-Compare JAX `estimate_potential` with WoSX Walk on Spheres on the same NVIDIA
-GPU using frozen 2D clusters. This is a preliminary comparison of solve latency
-and voltage error. The one-hour budget starts once WoSX is installed and the
-shared geometry/query adapter works. Build and integration time need a separate
-budget. Runtime estimates remain unmeasured on the RTX 5090.
+Compare WoSX, JAX, and JAX + Pallas on the same NVIDIA GPU. Measure warmed
+potential-solve latency, voltage accuracy, and the costs of using the solver
+inside cluster growth. Extend the [existing results](benchmarks/results/scaling-2026-12-01/report.txt)
+with larger clusters and a small set of workload sweeps.
 
-## Parameters
+## Baseline
 
-| Parameter | Setting | Reason |
-| --- | --- | --- |
-| Layout | `radial` | Simple, shared boundary conditions |
-| Particle radius / outer radius | 1 / 320 | Matches the scale of our larger examples |
-| Active particles, including seed | 256, 1024, 4096 | Three workload sizes |
-| JAX allocated capacity | Equal to active count | Makes the distance workload explicit |
-| Valid candidate centers per solve | 32 | Matches our usual proposal budget |
-| Walks per candidate | 128 | Matches our usual simulation setting |
-| Maximum hops | 512 | Allows longer walks to finish |
-| Boundary tolerance | 0.01 absolute | Matches the current default |
-| Cluster seed | 7 | One reproducible shape per size |
-| Warmups / timed solves | 2 / 10 per case | A small repeat set for latency estimates |
-
-There are three cases per implementation, giving 60 timed solves and 12 warmups
-in total. Each solve launches 4096 walks. Use the same saved candidate batch for
-each implementation, with a fresh random seed and reset accumulators per repeat.
-
-Reuse existing snapshots where possible. Otherwise grow one radial cluster with
-`eta=0.65` and save it at the three sizes. Record actual counts if it stops early.
-Preparing a large cluster can dominate the budget. If the 4096-particle snapshot
-is unavailable, use a saved 2048-particle snapshot and report the substitution.
-
-Generate query centers at contact distance 2 from a parent. Reject overlaps and
-points outside the electrode. Save 32 valid centers per snapshot. This represents
-a full batch of valid proposals; an ordinary growth step can reject some proposals.
-
-## One-hour allocation
-
-| Work | Time allowance |
+| Parameter | Setting |
 | --- | --- |
-| Load shared inputs and check boundary values | 5 minutes |
-| Compile and warm up both solvers | 10 minutes |
-| Time the three sizes | 15 minutes |
-| Check voltage accuracy | 20 minutes |
-| Summarize results and allow for retries | 10 minutes |
+| Geometry | 2D radial; cluster voltage 0, electrode voltage 1 |
+| Particle radius / outer radius | 1 / 320 |
+| Growth parameters | `eta=0.65`, 32 candidates, 128 walks per candidate |
+| Cluster seeds | 7, 17, 27 |
+| Query points per solve | 32 valid candidate centers touching the cluster |
+| Walks per query | 128 (4,096 walks per solve) |
+| Maximum hops / boundary tolerance | 512 / 0.01 absolute |
+| Query batches | 3 independently sampled sets per snapshot |
+| Warmups / timed repeats | 5 / 30 per batch and solver |
+| Precision | float32 |
 
-Treat these as time limits for a pilot. If setup or the large case exceeds its
-allowance, finish the smaller cases and report which cases remain unmeasured.
-Use the first 1024-particle solve to estimate the remaining runtime before
-starting the larger accuracy checks.
+A query batch is one set of candidate positions. Timing repeats reuse those
+positions with fresh random walks. Independent cluster seeds test variation in
+shape; more timing repeats cannot replace them.
+
+Use frozen snapshots and identical query positions across solvers. Set JAX
+capacity equal to active particle count for the main comparison. Record Pallas
+padding separately. Disable WoSX Russian roulette and variance-reduction
+options; record persistent-thread settings. Keep inputs resident on the GPU and
+use explicit completion synchronization. Enable the same JAX CUDA command-buffer
+settings for every run.
+
+## Experiments
+
+Run these in order. Vary one parameter at a time; a full Cartesian product is
+unnecessary.
+
+| Experiment | Values | Hold fixed / purpose |
+| --- | --- | --- |
+| Particle scaling | 256, 512, 1,024, 2,048, 4,096, 8,192, 16,384 | Baseline settings, all three cluster seeds; check larger-size scaling |
+| Query-count scaling | 8, 32, 128, 512 points per solve | 4,096 particles, 128 walks/query; measure throughput as parallel work increases |
+| Walk-count scaling | 32, 128, 512, 2,048 walks/query | 4,096 particles, 32 queries; measure the latency–accuracy tradeoff |
+| Capacity overhead | Capacity = active count, 2×, 4× | 4,096 active particles; quantify preallocation and padding costs |
+| Stopping sensitivity | Hops: 128, 512, 2,048; tolerance: 0.01, 0.002, 0.001 | 4,096 particles; change hops and tolerance separately and check bias |
+
+For the smaller sweeps, start with seed 7 and repeat the endpoints on seeds 17
+and 27. Reuse query subsets for the query-count sweep. All solvers receive the
+same inputs for each case.
+
+Pilot growth to 16,384 before committing to the large cases. Keep outer radius
+320 if every seed can reach the requested counts with electrode clearance.
+If a larger domain is needed, choose one radius and regenerate all particle
+sizes for that separate series. Report actual counts and early stops; do not
+silently substitute smaller clusters. Shapes and query locations change as a
+cluster grows, so particle scaling includes those workload changes.
+
+## Timing and reporting
+
+- Compile and warm up each case before timing. Randomize and interleave solver
+  and query-batch order to reduce drift from GPU temperature or background work.
+- Report median latency and the 25th–75th percentiles in milliseconds. For query
+  and walk sweeps, also report queries/second and launched walks/second.
+- Show results by cluster seed, then summarize speedup ratios with a bootstrap
+  that resamples clusters, query batches, and paired timing rounds. With three
+  cluster seeds, treat uncertainty across shapes as preliminary.
+- Measure setup separately: compilation, geometry construction, BVH build or
+  update, transfers, and RNG/reset work. Identify operations that cannot be
+  isolated. Exclude rendering and file output from solve timing.
+- Record peak GPU memory where available, failures, and out-of-memory cases.
+  Pilot each new maximum size; stop extending a sweep when memory or runtime
+  becomes impractical and report the limit.
 
 ## Accuracy checks
 
-First use one seed of radius 1 inside an electrode of radius 16. At query radii
-2, 4, and 8, compare against `V(r) = log(r) / log(16)` using 8192 walks per query.
-This checks scale, boundary voltages, and normalization.
+Check each solver against the analytic annulus solution for a radius-1 seed
+inside a radius-16 electrode: `V(r) = log(r) / log(16)` at radii 2, 4, and 8.
 
-For the 1024-particle snapshot, run two independent reference estimates per
-implementation with 8192 walks per candidate, epsilon 0.002, and up to 2048 hops.
-Average the two estimates. The worst-case Monte Carlo standard error of that
-average is about 0.0039. Check agreement between references, remaining unfinished
-walks, and changes under a tighter tolerance before interpreting small errors.
+For each particle size and the walk-count sweep, score estimates against a
+shared exact-disk JAX reference: average two independent runs with 8,192 walks
+per query, tolerance 0.002, and up to 2,048 hops. Check reference repeat
+agreement; increase the budget if its uncertainty obscures a claimed difference.
+Report voltage RMSE, bias, zero-estimate frequency, and unfinished-walk fraction.
+Use a separate diagnostic if a backend does not expose unfinished counts.
 
-Report RMSE, mean bias, and zero-estimate frequency of the ten timed estimates
-against the reference on this snapshot. Also report maximum unfinished-walk
-fraction for every size. Aim for a fraction below 0.001; our JAX estimator counts
-unfinished walks as zero. Extend the hop limit if needed and record the change.
+Aim for an observed unfinished fraction below 0.001 per query. If exceeded,
+increase the hop limit for all solvers in that comparison and rerun. Check WoSX
+polygon refinement (64 → 128 segments per particle, 2,048 → 4,096 for the outer
+circle) and reference tolerance sensitivity on a representative case.
 
-The pilot measures runtime at equal walk counts and checks accuracy at one size.
-A speedup claim at matched accuracy requires both solvers to reach the same
-measured error. At 128 walks, worst-case standard error of one voltage estimate
-is about 0.044, so a 1% voltage error target can require a larger walk budget.
+Report equal-walk latency first. Claim a speedup at matched accuracy only when
+the walk-count sweep reaches comparable measured RMSE for both solvers. High
+zero-estimate frequency can hide weak potentials in screened regions, so retain
+per-query errors as well as the aggregate RMSE.
 
-## Fair comparison
+## Growth and reproducibility
 
-Use float32 scalar voltage, cluster potential 0, outer electrode potential 1,
-zero source, and zero absorption. Select `solverType="wos"` and the CUDA backend
-in WoSX. Disable Russian roulette and gradient control/antithetic variates for
-this initial comparison. Record its persistent-thread setting.
-[WoSX demo and solver options](https://github.com/nv-tlabs/wosx/blob/main/demo_apps/basic_2d/gpu_demo.py)
+For JAX and JAX + Pallas, time full growth to 1,024 and 4,096 particles using
+all three seeds and identical settings. Report compilation separately, warmed
+runtime, actual particles added, and early-stop reasons. Divergent random
+trajectories can produce different shapes, so interpret these alongside the
+frozen-input comparison. A WoSX full-growth comparison requires boundary/BVH
+updates after each attachment; include those costs if implemented.
 
-WoSX uses line-segment boundaries. Begin with 64 segments per particle circle
-and 2048 for the outer circle, and check refinement on the medium snapshot.
-Construct the boundary of the disk union, preserving contacts between particles.
-Independent inscribed polygons can introduce gaps between touching disks.
-Validate orientation and inside/outside queries as part of adapter preparation.
-[WoSX geometry representation](https://github.com/nv-tlabs/wosx#capabilities)
+Save inputs, random seeds, raw timings, accuracy diagnostics, execution order,
+source hashes, package versions, GPU/driver details, and relevant environment
+flags in a new results directory. Record background GPU activity and clocks /
+temperature before and after the run. Produce one particle-scaling table, a
+latency–accuracy plot, and a short summary of setup and growth costs.
 
-Keep inputs resident on the GPU and synchronize before and after each solve.
-Use `jax.block_until_ready` for JAX and equivalent completion synchronization for
-WoSX. Report median latency, interquartile range, and the ratio of medians for
-each size. Measure compilation, geometry/BVH construction, and transfers as
-setup costs. Cluster growth changes the boundary after each attachment, so BVH
-update costs matter when applying these results to full simulation runtime.
-
-Record hardware, software versions/commits, active particle count, JAX capacity,
-boundary segment count, and all solver settings. Rendering and file output stay
-outside solve timings. Results from one cluster seed are preliminary.
+The existing `bash benchmarks/run_scaling.sh` reproduces the original fixed
+256–4,096-particle experiment. Its scripts currently hard-code sizes, seed,
+settings, and output paths; parameterize them before running this expanded plan
+so the original results remain intact.

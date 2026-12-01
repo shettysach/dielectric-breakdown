@@ -23,3 +23,21 @@ Original paper - https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.52.10
   </tr>
 </table>
 
+## Benchmark
+
+Median solve latency on an NVIDIA GeForce RTX 5090 for frozen radial clusters,
+with 32 query points and 128 walks per query. Each value summarizes 90 timed
+solves; brackets show the 25th and 75th percentiles in milliseconds.
+
+| Active particles | WoSX (ms) | JAX (ms) | JAX + Pallas (ms) |
+| ---: | ---: | ---: | ---: |
+| 256 | 0.786 [0.751, 0.848] | 0.805 [0.751, 0.915] | 0.864 [0.806, 0.973] |
+| 512 | 0.734 [0.686, 0.777] | 0.858 [0.760, 0.937] | 0.907 [0.806, 0.995] |
+| 1024 | 0.763 [0.719, 0.821] | 0.854 [0.768, 0.926] | 0.885 [0.795, 0.966] |
+| 2048 | 0.710 [0.678, 0.745] | 0.843 [0.792, 0.966] | 0.852 [0.800, 0.966] |
+| 4096 | 0.769 [0.737, 0.813] | 1.270 [1.173, 1.408] | 1.071 [0.986, 1.183] |
+
+These are solve-only timings for one cluster seed and GPU session; setup costs
+are excluded. See the [full benchmark report](benchmarks/results/scaling-2026-12-01/report.txt)
+for methodology, accuracy checks, and setup costs.
+
