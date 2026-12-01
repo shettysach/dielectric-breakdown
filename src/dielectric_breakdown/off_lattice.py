@@ -14,7 +14,7 @@ import jax
 import jax.numpy as jnp
 from jax import lax
 
-GEOMETRIES = ("radial", "strike", "tree", "spark", "multi")
+GEOMETRIES = ("radial", "strike", "tree", "spark")
 
 
 class State(NamedTuple):
@@ -38,27 +38,18 @@ class History(NamedTuple):
     proposal_batches: jax.Array
 
 
-def seed_count(geometry):
+def initialize(capacity, dimensions=2, seed=0, *, geometry="radial", outer_radius=64.0):
+    """Allocate one seed. Accept layout options shared with simulate."""
     if geometry not in GEOMETRIES:
         raise ValueError(f"Unknown electrode geometry {geometry!r}.")
-    return 3 if geometry == "multi" else 1
-
-
-def initialize(capacity, dimensions=2, seed=0, *, geometry="radial", outer_radius=64.0):
-    count = seed_count(geometry)
-    if capacity < count or dimensions not in (2, 3):
-        raise ValueError(f"Require capacity >= {count} and dimensions 2 or 3.")
-    positions = jnp.zeros((capacity, dimensions), dtype=jnp.float32)
-    if geometry == "multi":
-        positions = positions.at[:count, 0].set(
-            outer_radius * jnp.array([-0.5, 0, 0.5])
-        )
+    if capacity < 1 or dimensions not in (2, 3):
+        raise ValueError("Require capacity >= 1 and dimensions 2 or 3.")
     return State(
-        positions,
+        jnp.zeros((capacity, dimensions), dtype=jnp.float32),
         jnp.full(capacity, -1, dtype=jnp.int32),
-        jnp.int32(count),
+        jnp.int32(1),
         jax.random.key(seed),
-        jnp.array(capacity > count),
+        jnp.array(capacity > 1),
     )
 
 
@@ -111,7 +102,7 @@ def _electrode_clearances(points, outer_radius, particle_radius, geometry):
             jnp.linalg.norm(points - target, axis=-1) - target_radius,
             outer_radius - jnp.linalg.norm(points - target / 2, axis=-1),
         )
-    if geometry not in ("strike", "tree", "multi"):
+    if geometry not in ("strike", "tree"):
         raise ValueError(f"Unknown electrode geometry {geometry!r}.")
     forward = points[..., 1] if geometry == "tree" else -points[..., 1]
     lateral = jnp.abs(points[..., 0])
@@ -205,8 +196,8 @@ def simulate(
 ):
     """Grow sequentially, sampling isotropic contact proposals and phi**eta.
 
-    For a new run, give initialize capacity for both seeds and growth steps.
-    Use matching geometry and outer_radius values for both calls. Parameters must satisfy eta >= 0,
+    For a new run, give initialize capacity for the seed and growth steps.
+    Parameters must satisfy eta >= 0,
     0 < epsilon < particle_radius, outer_radius > 4 * particle_radius, and positive
     sample/iteration counts. Stop at capacity, near the electrode, or after
     max_proposals batches with no positive sampled growth weight.

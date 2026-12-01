@@ -84,14 +84,7 @@ def main():
         except (RuntimeError, ValueError) as error:
             parser.error(str(error))
 
-    seeds = off_lattice.seed_count(args.geometry)
-    state = off_lattice.initialize(
-        args.steps + seeds,
-        args.dimensions,
-        args.seed,
-        geometry=args.geometry,
-        outer_radius=args.outer_radius,
-    )
+    state = off_lattice.initialize(args.steps + 1, args.dimensions, args.seed)
     kwargs = {
         "steps": args.steps,
         "eta": args.eta,
@@ -110,14 +103,14 @@ def main():
     count = int(final.count)
     print(f"Device: {jax.devices()[0]}")
     print(
-        f"Compilation: {compile_seconds:.3f}s; simulation: {seconds:.3f}s; particles added: {count - seeds}"
+        f"Compilation: {compile_seconds:.3f}s; simulation: {seconds:.3f}s; particles added: {count - 1}"
     )
     print(
         f"Maximum unfinished field-walk fraction: {float(history.unresolved.max()):.3%}"
     )
     if bool(jnp.any((history.proposal_batches > 0) & ~history.added)):
         print("Stopped: no positive-weight valid proposal after the sampling limit.")
-    elif count < args.steps + seeds:
+    elif count < args.steps + 1:
         print("Stopped: cluster approached the target electrode.")
 
     positions, parents = final.positions[:count], final.parents[:count]

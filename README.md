@@ -25,13 +25,16 @@ render that file again later. Glow scales with output resolution.
 
 Choose a layout with `--geometry`. Each works in 2D and 3D.
 
-| Layout | Electrodes |
-| --- | --- |
-| `radial` (default) | Central seed and a surrounding circle or sphere |
-| `strike` | One seed facing a ground plane below |
-| `tree` | One seed facing a plane above |
-| `spark` | One seed facing a small, diagonally offset target |
-| `multi` | Three seeds sharing a ground plane below |
+<table>
+  <tr>
+    <td><code>radial</code> (default)<br><img src="docs/images/radial.webp" width="420" alt="Radial fractal growing from a central seed toward a circular electrode"></td>
+    <td><code>strike</code><br><img src="docs/images/strike.webp" width="420" alt="Branching discharge growing downward toward a ground plane"></td>
+  </tr>
+  <tr>
+    <td><code>tree</code><br><img src="docs/images/tree.webp" width="420" alt="Branching discharge growing upward toward a plane"></td>
+    <td><code>spark</code><br><img src="docs/images/spark.webp" width="420" alt="Branching discharge growing toward a small, diagonally offset electrode"></td>
+  </tr>
+</table>
 
 ```sh
 uv run --extra render dielectric-breakdown --geometry strike --eta 2 \
