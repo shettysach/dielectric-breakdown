@@ -65,8 +65,8 @@ for measurements, telemetry and limitations.
 
 ## HLO fusion
 
-For each walk position $(x_i, y_i)$, compute the distance to the nearest
-occupied particle center $(x_j, y_j)$:
+For each walk position $ (x_i, y_i) $, compute the distance to the nearest
+occupied particle center $ (x_j, y_j) $:
 
 $$
 d_i = \sqrt{\min_{j \in \mathrm{occupied}} \left[(x_i - x_j)^2 + (y_i - y_j)^2\right]}.

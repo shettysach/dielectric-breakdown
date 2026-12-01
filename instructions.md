@@ -119,14 +119,24 @@ An experimental Pallas distance backend is available with Python 3.12+ and
 JAX 0.12.1+. Install with `uv sync --extra cuda --extra pallas`, then pass
 `--distance-backend pallas` to the CLI, or `distance_backend="pallas"` to
 `simulate` / `estimate_potential`. It uses a small Mosaic GPU kernel for float32
-2D CUDA distance queries with capacity at least 128; CPU, other devices, small
-clusters and 3D retain the JAX implementation. Mosaic GPU needs a supported
+2D CUDA distance queries with capacity at least 128. On TPU, a separate Pallas
+kernel streams 128-particle tiles against 128-query tiles and keeps running
+distance minima in vector memory. CPU, other devices, small clusters and 3D
+retain the JAX implementation. Mosaic GPU needs a supported
 NVIDIA architecture (tested here on the RTX 5090). JAX remains the default:
 the Pallas prototype has not shown a consistent solve-time advantage. Rounding
 differences can change hop counts, so exact seeded trajectories are not promised.
-The Pallas kernel skips particle loads for groups of four finished walks without
+The CUDA Pallas kernel skips particle loads for groups of four finished walks without
 compacting the query batch. Its standalone `cluster_distance` accepts an optional
 `active` mask and returns infinity for inactive queries on every device.
+
+For TPU, install TPU-enabled JAX in the TPU environment along with the Pallas
+extra, then use the same `--distance-backend pallas` option. TPU dispatch selects
+the tiled kernel automatically; it masks inactive queries but does not yet skip
+their particle searches. The TPU kernel has CPU interpreter coverage and TPU
+v6e lowering checks; hardware execution and performance remain unverified.
+Run `python -m unittest tests.test_pallas -v` on TPU to exercise the hardware
+distance check as well as the interpreter tests.
 
 Import the simulation with `from dielectric_breakdown import off_lattice`.
 Use `off_lattice.initialize(capacity, dimensions=2, seed=0)` to start a run and
