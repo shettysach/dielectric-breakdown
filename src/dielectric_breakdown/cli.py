@@ -14,8 +14,15 @@ from dielectric_breakdown import off_lattice, render
 
 
 def timed_run(function, state, kwargs, warmup):
+    # Capture the walk loop itself, avoiding a host round trip at every hop.
+    # Keep this scoped to the outer CUDA compilation; CPU uses JAX defaults.
+    compiler_options = {}
+    if "NVIDIA" in state.positions.device.device_kind:
+        compiler_options["xla_gpu_enable_command_buffer"] = "FUSION,CONDITIONAL,WHILE"
     start = time.perf_counter()
-    run = jax.jit(partial(function, **kwargs)).lower(state).compile()
+    run = jax.jit(
+        partial(function, **kwargs), compiler_options=compiler_options
+    ).lower(state).compile()
     compile_seconds = time.perf_counter() - start
     if warmup:
         jax.block_until_ready(run(state))

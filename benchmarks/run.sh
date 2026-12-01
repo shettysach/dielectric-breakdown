@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 export UV_CACHE_DIR="${UV_CACHE_DIR:-/tmp/dielectric-uv-cache}"
 export UV_LINK_MODE=copy
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
+export XLA_FLAGS="${XLA_FLAGS:+$XLA_FLAGS }--xla_gpu_enable_command_buffer=+WHILE"
 export CMAKE_BUILD_PARALLEL_LEVEL="${CMAKE_BUILD_PARALLEL_LEVEL:-8}"
 wosx_source="${WOSX_ROOT:-/tmp/dielectric-wosx}"
 wosx_commit=2716c27175bb6b5795749c539393d547fb3a6c2b

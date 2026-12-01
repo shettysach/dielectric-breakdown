@@ -108,6 +108,13 @@ enabled for steady-state performance measurements. Compilation and output are
 excluded from the simulation timing. Keep particle capacity and sampling settings
 identical when comparing devices, and also report actual particles added.
 
+The CLI captures NVIDIA GPU walk loops in CUDA graphs to avoid a CPU round trip
+at every hop. For library calls, enable the same optimization before starting
+Python with `XLA_FLAGS="--xla_gpu_enable_command_buffer=+WHILE"`. This adds loop
+capture to XLA's default command buffers; it does not change walk counts, random
+seeds, stopping criteria, or voltage estimates.
+[XLA command buffer options](https://openxla.org/xla/command_buffer_tutorial)
+
 Import the simulation with `from dielectric_breakdown import off_lattice`.
 Use `off_lattice.initialize(capacity, dimensions=2, seed=0)` to start a run and
 `off_lattice.simulate(state, steps=...)` to grow it. Pass the returned state back
