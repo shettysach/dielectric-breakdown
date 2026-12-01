@@ -74,22 +74,6 @@ def cluster_distance(points, positions, count):
     )(points)
 
 
-def active_cluster_distance(points, positions, count, active):
-    """Batch only unfinished queries; retain fixed shapes on every backend."""
-    if len(positions) < 128:
-        return cluster_distance(points, positions, count)
-    batch_size = min(32, len(points))
-    indices = jnp.nonzero(active, size=len(points), fill_value=0)[0]
-    batches = (jnp.sum(active) + batch_size - 1) // batch_size
-
-    def batch(index, distances):
-        selected = lax.dynamic_slice(indices, (index * batch_size,), (batch_size,))
-        nearest = cluster_distance(points[selected], positions, count)
-        return distances.at[selected].set(nearest)
-
-    return lax.fori_loop(0, batches, batch, jnp.full(len(points), jnp.inf))
-
-
 def _electrode_clearances(points, outer_radius, particle_radius, geometry):
     """Return distances to the unit-voltage target and zero-voltage enclosure."""
     if geometry == "radial":
@@ -135,10 +119,9 @@ def estimate_potential(
     starts = jnp.repeat(queries, walkers, axis=0)
 
     def classify(points, status):
-        inner = (
-            active_cluster_distance(points, positions, count, status < 0)
-            - particle_radius
-        )
+        # Query all walks in parallel. Compacting unfinished walks into small
+        # sequential batches costs more on GPU than the extra distance work.
+        inner = cluster_distance(points, positions, count) - particle_radius
         outer, enclosure = _electrode_clearances(
             points, outer_radius, particle_radius, geometry
         )

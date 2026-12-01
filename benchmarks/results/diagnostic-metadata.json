@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-01T08:51:25-0800",
+  "python": "3.12.13",
+  "packages": {
+    "jax": "0.12.1",
+    "jaxlib": "0.12.1",
+    "numpy": "2.5.5",
+    "shapely": "2.2.0",
+    "wosx": "1.0"
+  },
+  "jax_devices": "[CudaDevice(id=0)]",
+  "wosx_commit": "2716c27175bb6b5795749c539393d547fb3a6c2b",
+  "project_commit": "389a6dc2c9b95363b0e7f8ead376e052e56e901f",
+  "gpu": "Tue Dec  1 08:51:25 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        Off |   00000000:01:00.0  On |                  N/A |\n|  0%   43C    P8             21W /  600W |     964MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A          369738      G   /usr/bin/gnome-shell                    125MiB |\n|    0   N/A  N/A          370189      G   /usr/bin/Xwayland                         8MiB |\n|    0   N/A  N/A          371171    C+G   /usr/bin/ptyxis                          68MiB |\n|    0   N/A  N/A         1097138      G   /usr/bin/gnome-shell                     94MiB |\n|    0   N/A  N/A         1097517      G   /usr/bin/Xwayland                         8MiB |\n|    0   N/A  N/A         1099799    C+G   /usr/bin/ptyxis                          68MiB |\n|    0   N/A  N/A         1306938      C   ...ilds-v0/.tmpMrX2AO/bin/python        508MiB |\n+-----------------------------------------------------------------------------------------+\n",
+  "settings": {
+    "walks": 128,
+    "max_hops": 512,
+    "epsilon": 0.01,
+    "warmups": 2,
+    "repeats": 10,
+    "persistent_threads": true,
+    "resident_threads": 131072,
+    "source": 0,
+    "absorption": 0,
+    "russian_roulette": 0,
+    "gradient_control": false,
+    "gradient_antithetic": false,
+    "dtype": "float32",
+    "cluster_voltage": 0,
+    "electrode_voltage": 1
+  }
+}

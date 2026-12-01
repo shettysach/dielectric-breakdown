@@ -97,9 +97,10 @@ All simulation work uses standard JAX operations: `jit`/`scan` for growth,
 `while_loop` for walks, and `vmap` for distance queries or independent simulations.
 Positions use fixed-capacity arrays. Distance queries currently check every
 particle, so large runs become expensive; no spatial acceleration is implemented.
-Finished field walks are skipped when batching distance queries.
+Distance queries run in parallel across all field walks at each hop.
 AMD and TPU benchmarking require the appropriate JAX installation on each
-target. Only CPU execution has been checked here.
+target. CPU and NVIDIA GPU solver checks have been run; see the preliminary
+comparison in `benchmarks/results/report.txt`.
 
 Warmup is enabled by default, compiling and then running the entire simulation
 once before the timed run. For previews use `--no-warmup`, as above; leave warmup

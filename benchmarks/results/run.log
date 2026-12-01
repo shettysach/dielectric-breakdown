@@ -1,0 +1,132 @@
+analytic jax {'seconds': 0.0034794299863278866, 'potential': [0.2593994140625, 0.4935302734375, 0.7509765625], 'unresolved': [0.0, 0.0, 0.0], 'hops': 97}
+BVH construction time: 0.000229945 seconds
+BVH stats: 1327 nodes, 664 leaves, 10 max depth, 2112 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+analytic wosx {'seconds': 0.09454642690252513, 'reset_seed_upload_s': 0.00022071704734116793, 'potential': [0.2501225173473358, 0.4925532639026642, 0.7413346171379089], 'estimate_counts': [8192, 8192, 8192], 'mean_hops': [11.86767578125, 12.7474365234375, 11.62158203125]}
+timing 256 jax {'median_ms': 18.044456548523158, 'q25_ms': 17.86709125735797, 'q75_ms': 18.336914770770818}
+BVH construction time: 0.00284554 seconds
+BVH stats: 12095 nodes, 6048 leaves, 18 max depth, 18942 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+timing 256 wosx {'median_ms': 0.7863270584493876, 'q25_ms': 0.7606759609188884, 'q75_ms': 0.8380497456528246}
+timing 1024 jax {'median_ms': 21.313618461135775, 'q25_ms': 20.951005804818124, 'q75_ms': 21.613262739265338}
+First medium solve s: 0.02107994200196117 reference workload is 64x walks and up to 4x hops
+BVH construction time: 0.0111097 seconds
+BVH stats: 44675 nodes, 22338 leaves, 20 max depth, 69630 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+timing 1024 wosx {'median_ms': 0.7344289915636182, 'q25_ms': 0.7202447450254112, 'q75_ms': 0.8110037597361952}
+First medium solve s: 0.0007773700635880232 reference workload is 64x walks and up to 4x hops
+timing 1083 jax {'median_ms': 21.293946949299425, 'q25_ms': 20.967837510397658, 'q75_ms': 21.532758459215984}
+BVH construction time: 0.0118003 seconds
+BVH stats: 47317 nodes, 23659 leaves, 20 max depth, 73524 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+timing 1083 wosx {'median_ms': 0.655794981867075, 'q25_ms': 0.6216307519935071, 'q75_ms': 0.7220707775559276}
+references jax [1.4786449540406466, 1.4740805820329115]
+BVH construction time: 0.0111217 seconds
+BVH stats: 44675 nodes, 22338 leaves, 20 max depth, 69630 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+references wosx [0.4530450140591711, 0.425143372034654]
+BVH construction time: 0.0111485 seconds
+BVH stats: 44675 nodes, 22338 leaves, 20 max depth, 69630 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+BVH construction time: 0.0222611 seconds
+BVH stats: 87589 nodes, 43795 leaves, 21 max depth, 137214 primitives, 0 silhouettes and 0 silhouetteRefs
+device: CUDA
+loaded /tmp/dielectric-wosx/deps/fcpw/include/fcpw/gpu/fcpw.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/wosx.slang module
+loaded /home/sach/Desktop/dielectric-breakdown/benchmarks/wosx-pde-definition.slang module
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/distance-queries.cs.slang module
+loaded computeDistToBoundary compute program
+loaded intersectBoundary compute program
+loaded intersectAbsorbingBoundary compute program
+loaded intersectReflectingBoundary compute program
+loaded /tmp/dielectric-wosx/include/wosx/gpu/entrypoints/walk-on-spheres.cs.slang module
+loaded computeSampleBoundaryDistance compute program
+loaded seedRngs compute program
+loaded runPersistentPointEstimator compute program
+loaded resetSampleStatistics compute program
+loaded getSampleStatistics compute program
+Finished in 24.16456697997637 seconds

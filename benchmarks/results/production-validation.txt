@@ -1,0 +1,29 @@
+Production optimization validation
+
+Removed active-walk index compaction and the sequential 32-query distance loop.
+The estimator now calls the existing parallel cluster_distance directly.
+No custom kernels, backend branches, new dependencies or sampling changes.
+
+RTX 5090; uv-managed CUDA environment. Same settings as the original frozen-cluster benchmark.
+Two warmups, ten timed solves, all inputs resident; compilation and output excluded.
+
+Particles | original median ms | optimized median ms | speedup
+256 | 18.044 | 1.400 | 12.88x
+1024 | 21.314 | 1.492 | 14.29x
+1083 | 21.294 | 1.331 | 16.00x
+
+All 30 solves match saved baseline potential, unfinished fraction and hop count exactly.
+Both medium-snapshot 8192-walk references also match exactly.
+
+End-to-end GPU growth: seed 7, 255 attachments, capacity 1024, eta 0.65, outer radius 320,
+32 candidates, 128 walkers, epsilon 0.01, max_hops 512. One warmup; three timed runs.
+Median: 2.1781 s -> 0.3816 s (5.71x).
+All final state fields, RNG state and growth history match exactly; count 256.
+
+All seven simulation tests pass on CPU and GPU; git diff --check passes.
+These timings cover this GPU and workload range; larger capacities and CPU speed are unmeasured.
+No rendering or visualization was generated.
+
+Reproduce:
+UV_CACHE_DIR=/tmp/dielectric-uv-cache XLA_PYTHON_CLIENT_PREALLOCATE=false uv run --extra cuda --no-sync python -u benchmarks/verify_optimization.py
+UV_CACHE_DIR=/tmp/dielectric-uv-cache JAX_PLATFORMS=cpu uv run --extra cuda --no-sync python -m unittest -v tests.test_off_lattice

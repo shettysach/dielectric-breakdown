@@ -1,0 +1,20 @@
+Distance-scheduling optimization pilot (CUDA, uv; no production code changes)
+Same saved clusters, GPU-resident dynamic inputs, 32 queries, 128 walks, 512 hops, epsilon 0.01.
+Two warmups and ten synchronized repeats per variant; same seeds 17003 through 17012.
+Sequential variant order; this is an ablation, not a randomized performance study.
+
+Count | original 32-query batches (ms) | fully parallel (ms) | improvement | prior WoSX median (ms)
+256 | 17.845 | 1.434 | 12.44x | 0.786
+1024 | 21.378 | 1.476 | 14.48x | 0.734
+1083 | 21.448 | 1.317 | 16.28x | 0.656
+
+All distance-only variants reproduced baseline voltage estimates exactly for all 30 solves (960 query estimates).
+No unfinished walks were observed in any variant.
+The fully parallel variant computes distances for finished walks too; the extra arithmetic is cheaper here than active-index compaction and sequential small batches.
+No production estimator code was modified: variants are monkey-patched only inside the ablation process.
+Uniform-angle sampling changes the random paths; it showed no consistent latency advantage across sizes and is not recommended as the first optimization.
+
+Reproduce:
+UV_CACHE_DIR=/tmp/dielectric-uv-cache XLA_PYTHON_CLIENT_PREALLOCATE=false uv run --extra cuda --no-sync python -u benchmarks/ablate.py
+
+WoSX numbers are from the earlier comparison, not remeasured in this ablation. CPU performance, much larger capacities, and end-to-end growth remain unmeasured.

@@ -8,24 +8,17 @@ from dielectric_breakdown import off_lattice as dbm
 
 
 class OffLatticeTests(unittest.TestCase):
-    def test_active_distance_batches_match_full_search(self):
+    def test_cluster_distance_ignores_unused_capacity(self):
         state = dbm.initialize(128)
         state = state._replace(
-            positions=state.positions.at[1].set(jnp.array([3.0, 0.0])),
+            positions=state.positions.at[:2].set(
+                jnp.array([[10.0, 0.0], [13.0, 0.0]])
+            ),
             count=jnp.int32(2),
         )
-        queries = jax.random.normal(state.key, (67, 2))
-        full = dbm.cluster_distance(queries, state.positions, state.count)
-        for active in (
-            jnp.ones(67, dtype=bool),
-            jnp.arange(67) % 3 == 0,
-            jnp.arange(67) == 66,
-            jnp.zeros(67, dtype=bool),
-        ):
-            batched = jax.jit(dbm.active_cluster_distance)(
-                queries, state.positions, state.count, active
-            )
-            self.assertTrue(bool(jnp.allclose(batched[active], full[active])))
+        queries = jnp.array([[0.0, 0.0], [11.0, 0.0], [13.0, 4.0]])
+        distances = jax.jit(dbm.cluster_distance)(queries, state.positions, state.count)
+        self.assertTrue(bool(jnp.allclose(distances, jnp.array([10.0, 1.0, 4.0]))))
 
     def test_potential_matches_concentric_circle_solution(self):
         state = dbm.initialize(1)
