@@ -11,7 +11,7 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(points.tolist(), [[0, 0]])
         self.assertEqual(edges.shape, (0, 2))
         seed = rasterize([[0, 0]], [-1], resolution=33, glow=0)
-        np.testing.assert_array_equal(seed[16, 16], (48, 32, 64))
+        np.testing.assert_array_equal(seed[16, 16], (45, 23, 67))
         coordinates = np.array([[0, 0, 0], [0, 2, 0], [0, 2, 2]])
         points, edges = particle_geometry(coordinates, [-1, 0, 1], 1.0)
         self.assertTrue(np.array_equal(points, coordinates))
@@ -26,6 +26,7 @@ class RenderTests(unittest.TestCase):
         distance = np.hypot(x - np.clip(x, 26, 39), y - 32.5)
         coverage = np.clip(0.22 * 6.5 + 0.5 - distance, 0, 1)
         for palette, midpoint in (
+            ("cosmic", (53, 122, 221)),
             ("mako", (52, 135, 166)),
             ("rocket", (218, 41, 73)),
             ("magma", (210, 66, 111)),
@@ -71,7 +72,7 @@ class RenderTests(unittest.TestCase):
         _, edges = particle_geometry(positions, parents, 1.0)
         self.assertEqual(edges.tolist(), [[0, 2]])
         pixels = rasterize(positions, parents, resolution=120, glow=0)
-        np.testing.assert_array_equal(pixels[60, 100], (48, 32, 64))
+        np.testing.assert_array_equal(pixels[60, 100], (45, 23, 67))
         self.assertGreater(int(pixels[60, 25, 2]), 0)
 
 

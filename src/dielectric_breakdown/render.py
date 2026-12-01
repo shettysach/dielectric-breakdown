@@ -15,9 +15,21 @@ from jax import lax
 TILE_SIZE = 32
 TILE_BATCH = 32
 BONDS_PER_CHUNK = 16
-DEFAULT_PALETTE = "mako"
-# Sampled Seaborn and Matplotlib gradients for drawing on black.
+DEFAULT_PALETTE = "cosmic"
+# Sampled CMasher, Seaborn, and Matplotlib gradients for drawing on black.
 PALETTES = {
+    # CMasher cosmic sampled from 18% to 100%. See the adjacent license.
+    "cosmic": (
+        (45, 23, 67),
+        (75, 24, 130),
+        (97, 7, 211),
+        (79, 78, 230),
+        (53, 122, 221),
+        (32, 158, 216),
+        (16, 190, 215),
+        (7, 223, 214),
+        (95, 253, 208),
+    ),
     "mako": (
         (48, 32, 64),
         (62, 51, 101),

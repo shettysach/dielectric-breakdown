@@ -121,9 +121,10 @@ ty check
 The renderer bins projected parent bonds into 32×32 tiles on the CPU. JAX draws
 occupied tiles in batches, antialiases the strokes, and applies glow across the
 image. Pillow writes the PNG. 3D clusters use an angled orthographic projection.
-Use `--palette mako` (default), `--palette rocket`, `--palette magma`, or
-`--palette viridis` to color branches by distance from their seed. The gradients
-are sampled for drawing on a black background. [Seaborn color palettes](https://seaborn.pydata.org/tutorial/color_palettes.html) · [Matplotlib colormaps](https://matplotlib.org/stable/users/explain/colors/colormaps.html#sequential)
+Use `--palette cosmic` (default), `--palette mako`, `--palette rocket`,
+`--palette magma`, or `--palette viridis` to color branches by distance from
+their seed. The gradients are sampled for drawing on a black background.
+[CMasher cosmic](https://cmasher.readthedocs.io/user/sequential/cosmic.html) · [Seaborn color palettes](https://seaborn.pydata.org/tutorial/color_palettes.html) · [Matplotlib colormaps](https://matplotlib.org/stable/users/explain/colors/colormaps.html#sequential)
 Adjust `--resolution 1024`, `--width 0.22`, `--supersample 2`, or `--glow 0.2`
 to change the output. The renderer uses JAX's default device. To force CPU
 rendering, set `JAX_PLATFORMS=cpu` before running the command.
