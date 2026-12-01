@@ -5,18 +5,21 @@ An off-lattice dielectric breakdown model (DBM) in JAX:
 ```sh
 nix develop
 uv sync --extra render
-uv run dielectric-breakdown --steps 256 --eta 1 --seed 7 --candidates 32 --no-warmup --output off-lattice.json
-uv run --extra render dielectric-render off-lattice.json --output off-lattice.png
+uv run --extra render dielectric-breakdown --steps 256 --seed 7 --no-warmup --output off-lattice.png
 ```
 
-For a larger, finer example with the default `mako` palette:
+For a denser cluster in a larger PNG, increase the step budget and give the
+cluster room to grow. A smaller `--eta` gives weaker branches a better chance
+to grow.
 
 ```sh
-uv run dielectric-breakdown --steps 1536 --eta 1 --seed 7 --outer-radius 192 --candidates 32 --walkers 32 --no-warmup --output off-lattice-large.json
-uv run --extra render dielectric-render off-lattice-large.json --resolution 6144 --width 0.18 --output off-lattice-large.png
+uv run --extra render dielectric-breakdown --steps 1536 --eta 0.8 --seed 7 \
+  --outer-radius 192 --candidates 32 --walkers 64 --no-warmup \
+  --resolution 6144 --width 0.18 --output off-lattice-large.png
 ```
 
-Glow scales with output resolution.
+Use a `.json` output filename to save cluster data and `dielectric-render` to
+render that file again later. Glow scales with output resolution.
 
 ### NVIDIA GPU setup
 
@@ -27,11 +30,10 @@ capability 7.5 or newer. [JAX installation guide](https://docs.jax.dev/en/latest
 ```sh
 uv sync --extra cuda --extra render
 uv run --extra cuda python -c 'import jax; print(jax.devices("cuda"))'
-JAX_PLATFORMS=cuda uv run --extra cuda --extra render dielectric-render off-lattice-large.json --resolution 6144 --output off-lattice-large.png
+uv run --extra cuda --extra render dielectric-breakdown --steps 1536 --eta 0.8 --seed 7 \
+  --outer-radius 192 --candidates 32 --walkers 64 --no-warmup \
+  --resolution 6144 --width 0.18 --output off-lattice-large.png
 ```
-
-Use `JAX_PLATFORMS=cuda uv run --extra cuda dielectric-breakdown` with the
-simulation arguments above to grow the cluster on the GPU as well.
 
 ### Model
 

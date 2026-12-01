@@ -258,6 +258,20 @@ def _apply_glow(strokes, strength):
     return lax.map(blend_row, (strokes, lower, upper, fraction), batch_size=TILE_SIZE)
 
 
+def _validate_png_options(resolution, width, supersample, glow):
+    if (
+        resolution < 1
+        or supersample < 1
+        or not math.isfinite(width)
+        or width <= 0
+        or not math.isfinite(glow)
+        or glow < 0
+    ):
+        raise ValueError(
+            "Require positive resolution, width and supersample, and finite glow >= 0."
+        )
+
+
 def rasterize(
     positions,
     parents,
@@ -270,17 +284,7 @@ def rasterize(
     palette: str = DEFAULT_PALETTE,
 ):
     """Return an RGB uint8 JAX array from a cluster's active positions and parents."""
-    if (
-        resolution < 1
-        or supersample < 1
-        or not math.isfinite(width)
-        or width <= 0
-        or not math.isfinite(glow)
-        or glow < 0
-    ):
-        raise ValueError(
-            "Require positive resolution, width and supersample, and finite glow >= 0."
-        )
+    _validate_png_options(resolution, width, supersample, glow)
     rgb_stops = PALETTES.get(palette)
     if rgb_stops is None:
         raise ValueError(
@@ -321,17 +325,56 @@ def rasterize(
     return _apply_glow(strokes, glow) if glow else strokes
 
 
-def render(positions, parents, output, **options):
-    """Rasterize and save a cluster as a PNG."""
+def require_png_encoder():
+    """Load the optional PNG encoder before starting an image export."""
     try:
         from PIL import Image
     except ModuleNotFoundError as error:
         if error.name != "PIL":
             raise
-        raise RuntimeError("Install the render extra to save PNGs.") from error
+        raise RuntimeError(
+            "Install the render extra with uv run --extra render to save PNGs."
+        ) from error
+    return Image
 
+
+def render(positions, parents, output, **options):
+    """Rasterize and save a cluster as a PNG."""
+    image = require_png_encoder()
     pixels = rasterize(positions, parents, **options)
-    Image.fromarray(np.asarray(pixels)).save(output, format="PNG")
+    image.fromarray(np.asarray(pixels)).save(output, format="PNG")
+
+
+def add_png_arguments(parser):
+    group = parser.add_argument_group("PNG rendering options")
+    group.add_argument("--resolution", type=int, default=1024)
+    group.add_argument(
+        "--palette",
+        choices=tuple(PALETTES),
+        default=DEFAULT_PALETTE,
+        help="Branch color palette, defaults to %(default)s",
+    )
+    group.add_argument(
+        "--width",
+        type=float,
+        default=0.22,
+        help="Branch width as a fraction of the particle diameter",
+    )
+    group.add_argument("--supersample", type=int, default=2, help="Antialiasing scale")
+    group.add_argument(
+        "--glow", type=float, default=0.2, help="Glow intensity; 0 disables it"
+    )
+
+
+def png_options(args):
+    _validate_png_options(args.resolution, args.width, args.supersample, args.glow)
+    return {
+        "resolution": args.resolution,
+        "width": args.width,
+        "supersample": args.supersample,
+        "glow": args.glow,
+        "palette": args.palette,
+    }
 
 
 def main():
@@ -340,23 +383,7 @@ def main():
         "input", type=Path, help="JSON produced by dielectric-breakdown"
     )
     parser.add_argument("--output", type=Path, default=Path("pattern.png"))
-    parser.add_argument("--resolution", type=int, default=1024)
-    parser.add_argument(
-        "--palette",
-        choices=tuple(PALETTES),
-        default=DEFAULT_PALETTE,
-        help="Branch color palette, defaults to %(default)s",
-    )
-    parser.add_argument(
-        "--width",
-        type=float,
-        default=0.22,
-        help="Branch width as a fraction of the particle diameter",
-    )
-    parser.add_argument("--supersample", type=int, default=2, help="Antialiasing scale")
-    parser.add_argument(
-        "--glow", type=float, default=0.2, help="Glow intensity; 0 disables it"
-    )
+    add_png_arguments(parser)
     args = parser.parse_args()
     try:
         data = json.loads(args.input.read_text())
@@ -368,12 +395,8 @@ def main():
             data["positions"],
             data["parents"],
             args.output,
-            resolution=args.resolution,
-            width=args.width,
-            supersample=args.supersample,
-            glow=args.glow,
             particle_radius=data.get("particle_radius", 1.0),
-            palette=args.palette,
+            **png_options(args),
         )
     except (
         AttributeError,

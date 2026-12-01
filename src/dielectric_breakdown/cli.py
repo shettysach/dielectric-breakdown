@@ -10,7 +10,7 @@ from pathlib import Path
 import jax
 import jax.numpy as jnp
 
-from dielectric_breakdown import off_lattice
+from dielectric_breakdown import off_lattice, render
 
 
 def timed_run(function, state, kwargs, warmup):
@@ -30,7 +30,12 @@ def main():
     parser.add_argument("--steps", type=int, default=1000)
     parser.add_argument("--eta", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--output", type=Path, default=Path("pattern.json"))
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("pattern.json"),
+        help="Save a PNG directly with a .png filename, or save cluster JSON",
+    )
     parser.add_argument(
         "--warmup",
         action=argparse.BooleanOptionalAction,
@@ -44,6 +49,7 @@ def main():
     parser.add_argument("--max-hops", type=int, default=128)
     parser.add_argument("--epsilon", type=float, default=0.01)
     parser.add_argument("--max-proposals", type=int, default=8)
+    render.add_png_arguments(parser)
     args = parser.parse_args()
     if args.steps < 1 or not math.isfinite(args.eta) or args.eta < 0:
         parser.error("Require steps >= 1 and finite eta >= 0.")
@@ -59,6 +65,14 @@ def main():
         parser.error(
             "Require 0 < epsilon < particle-radius, outer-radius > 4 * particle-radius, and positive sampling counts."
         )
+    png_settings = None
+    if args.output.suffix.lower() == ".png":
+        try:
+            png_settings = render.png_options(args)
+            render.require_png_encoder()
+        except (RuntimeError, ValueError) as error:
+            parser.error(str(error))
+
     state = off_lattice.initialize(args.steps + 1, args.dimensions, args.seed)
     kwargs = {
         "steps": args.steps,
@@ -75,25 +89,6 @@ def main():
         off_lattice.simulate, state, kwargs, args.warmup
     )
     count = int(final.count)
-    data = {
-        "model": "off-lattice-dbm",
-        "eta": args.eta,
-        "seed": args.seed,
-        "positions": final.positions[:count].tolist(),
-        "parents": final.parents[:count].tolist(),
-        "particle_radius": args.particle_radius,
-        "outer_radius": args.outer_radius,
-        "sampling": {
-            key: kwargs[key]
-            for key in ("candidates", "walkers", "max_hops", "epsilon", "max_proposals")
-        },
-        "selected_potentials": history.potential.tolist(),
-        "max_unresolved_fractions": history.unresolved.tolist(),
-        "proposal_batches": history.proposal_batches.tolist(),
-        "compile_seconds": compile_seconds,
-        "simulation_seconds": seconds,
-    }
-    args.output.write_text(json.dumps(data) + "\n")
     print(f"Device: {jax.devices()[0]}")
     print(
         f"Compilation: {compile_seconds:.3f}s; simulation: {seconds:.3f}s; particles added: {count - 1}"
@@ -105,6 +100,45 @@ def main():
         print("Stopped: no positive-weight valid proposal after the sampling limit.")
     elif count < args.steps + 1:
         print("Stopped: cluster approached the outer electrode.")
+
+    positions, parents = final.positions[:count], final.parents[:count]
+    if png_settings is not None:
+        try:
+            render.render(
+                positions,
+                parents,
+                args.output,
+                particle_radius=args.particle_radius,
+                **png_settings,
+            )
+        except (OSError, RuntimeError, ValueError) as error:
+            parser.error(str(error))
+    else:
+        data = {
+            "model": "off-lattice-dbm",
+            "eta": args.eta,
+            "seed": args.seed,
+            "positions": positions.tolist(),
+            "parents": parents.tolist(),
+            "particle_radius": args.particle_radius,
+            "outer_radius": args.outer_radius,
+            "sampling": {
+                key: kwargs[key]
+                for key in (
+                    "candidates",
+                    "walkers",
+                    "max_hops",
+                    "epsilon",
+                    "max_proposals",
+                )
+            },
+            "selected_potentials": history.potential.tolist(),
+            "max_unresolved_fractions": history.unresolved.tolist(),
+            "proposal_batches": history.proposal_batches.tolist(),
+            "compile_seconds": compile_seconds,
+            "simulation_seconds": seconds,
+        }
+        args.output.write_text(json.dumps(data) + "\n")
     print(f"Saved {args.output}")
 
 
