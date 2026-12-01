@@ -1,4 +1,3 @@
 !results/presentation-rerun/*.json
-!results/presentation-rerun/references/*.json
 !results/presentation-rerun/*.png
 results/cuda-toolkit/

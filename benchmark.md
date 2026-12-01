@@ -108,7 +108,11 @@ flags in a new results directory. Record background GPU activity and clocks /
 temperature before and after the run. Produce one particle-scaling table, a
 latency–accuracy plot, and a short summary of setup and growth costs.
 
-The existing `bash benchmarks/run_scaling.sh` reproduces the original fixed
-256–4,096-particle experiment. Its scripts currently hard-code sizes, seed,
-settings, and output paths; parameterize them before running this expanded plan
-so the original results remain intact.
+Run the current presentation subset with `bash benchmarks/run.sh`: particle
+scaling from 256 to 16,384, a walk-count/accuracy sweep, and full cluster growth.
+It uses isolated workers, GPU warmup and telemetry, and resumes completed cases.
+This subset does not implement every sweep in the broader plan above.
+
+The three plots and report are in `benchmarks/results/presentation-rerun/`.
+`raw.zip` contains per-case measurements, inputs, accuracy references, telemetry
+and logs. Regenerate the plots with `uv run --with matplotlib python benchmarks/analyze.py`. The HLO exporter lives at `docs/hlo/export.py`.
