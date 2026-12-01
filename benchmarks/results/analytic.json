@@ -1,0 +1,63 @@
+{
+  "expected": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "jax": {
+    "setup": {
+      "transfer_compile_s": 0.4693526809569448
+    },
+    "run": {
+      "seconds": 0.0034794299863278866,
+      "potential": [
+        0.2593994140625,
+        0.4935302734375,
+        0.7509765625
+      ],
+      "unresolved": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hops": 97
+    }
+  },
+  "wosx": {
+    "setup": {
+      "segments": 2112,
+      "contact_pairs": 0,
+      "disk_segments": 64,
+      "outer_segments": 2048,
+      "polygon_construction_s": 0.0016244819853454828,
+      "task_bvh_compile_transfer_s": 0.3632318479940295,
+      "signed_distance_probes": [
+        -1.0,
+        -3.0,
+        -7.0,
+        0.9987953901290894,
+        1.0
+      ],
+      "solver_compile_validation_s": 1.3006113739684224
+    },
+    "run": {
+      "seconds": 0.09454642690252513,
+      "reset_seed_upload_s": 0.00022071704734116793,
+      "potential": [
+        0.2501225173473358,
+        0.4925532639026642,
+        0.7413346171379089
+      ],
+      "estimate_counts": [
+        8192,
+        8192,
+        8192
+      ],
+      "mean_hops": [
+        11.86767578125,
+        12.7474365234375,
+        11.62158203125
+      ]
+    }
+  }
+}

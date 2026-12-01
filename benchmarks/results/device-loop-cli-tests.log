@@ -1,0 +1,6 @@
+test_compiled_run_preserves_growth (tests.test_cli.TimedRunTests.test_compiled_run_preserves_growth) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.054s
+
+OK

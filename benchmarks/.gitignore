@@ -1,0 +1,4 @@
+!results/*.json
+results/cuda-toolkit/
+results/profile/
+results/profile-device-loop/
