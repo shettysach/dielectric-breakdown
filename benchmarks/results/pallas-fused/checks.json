@@ -1,0 +1,10 @@
+{
+  "boundary_checks": true,
+  "inactive_groups": true,
+  "padded_queries": true,
+  "analytic_potential": [
+    0.2449951171875,
+    0.49853515625,
+    0.746826171875
+  ]
+}
