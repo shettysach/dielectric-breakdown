@@ -1,7 +1,0 @@
-/home/sach/Desktop/dielectric-breakdown/benchmarks/results/cuda-toolkit
-usage: run.py [-h] [--wosx-root WOSX_ROOT] [--diagnostic]
-
-options:
-  -h, --help            show this help message and exit
-  --wosx-root WOSX_ROOT
-  --diagnostic

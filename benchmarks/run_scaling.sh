@@ -9,7 +9,12 @@ solver_env=(--extra cuda --extra pallas --with /tmp/dielectric-wosx
     --with shapely==2.2.0 --with numpy==2.5.5 --with nvidia-cuda-nvrtc==13.2.86
     --config-setting cmake.define.WOSX_ENABLE_GPU_SUPPORT=ON
     --config-setting cmake.define.SLANG_RHI_ENABLE_VULKAN=OFF)
-# Source setup and pinned WoSX commit are documented by benchmarks/run.sh.
+if [[ ! -d /tmp/dielectric-wosx/.git ]]; then
+    git clone https://github.com/nv-tlabs/wosx.git /tmp/dielectric-wosx
+    git -C /tmp/dielectric-wosx checkout 2716c27175bb6b5795749c539393d547fb3a6c2b
+    git -C /tmp/dielectric-wosx submodule update --init --recursive
+fi
+[[ "$(git -C /tmp/dielectric-wosx rev-parse HEAD)" == 2716c27175bb6b5795749c539393d547fb3a6c2b ]]
 uv run "${solver_env[@]}" python benchmarks/cuda_toolkit.py
 export LD_LIBRARY_PATH="$PWD/benchmarks/results/cuda-toolkit/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 uv run "${solver_env[@]}" python -u benchmarks/prepare_scaling.py

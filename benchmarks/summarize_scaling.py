@@ -196,7 +196,7 @@ lines += [
     "No visualization was generated.",
     "",
     "REPRODUCE: bash benchmarks/run_scaling.sh",
-    "Requires pinned WoSX source setup from benchmarks/run.sh. All Python/package",
+    "The launcher prepares the pinned WoSX source. All Python/package",
     "installation and execution use uv; no pip. Complete raw inputs, repeated",
     "measurements, references, setup costs, diagnostics and metadata are retained.",
 ]

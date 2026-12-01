@@ -1,5 +1,0 @@
-256 1.4004635158926249 ms; exact baseline match
-1024 1.4915710198692977 ms; exact baseline match
-1083 1.3309820205904543 ms; exact baseline match
-Both 8192-walk references match baseline exactly
-Growth: {'baseline': {'seconds': [2.1699134850641713, 2.181655068998225, 2.1781445810338482], 'median_seconds': 2.1781445810338482}, 'optimized': {'seconds': [0.3816465570125729, 0.38160486798733473, 0.38141684303991497], 'median_seconds': 0.38160486798733473}, 'exact_match': True, 'count': 256, 'speedup': 5.70785323709796}
