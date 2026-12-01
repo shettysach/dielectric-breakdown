@@ -63,16 +63,25 @@ many zero estimates. WoSX uses its default CUDA scheduling configuration.
 See the [controlled rerun report](benchmarks/results/presentation-rerun/report.txt)
 for measurements, telemetry and limitations.
 
-## Compiled GPU graph
+## HLO fusion
 
-One Walk on Spheres hop, shown as optimized GPU HLO for 4,096 particles and
-32 queries × 128 walks. Pallas replaces the nearest-particle distance operation
-with a custom GPU kernel that reuses particle loads across four walks and skips
-loads when the whole group has finished. The surrounding walk loop remains in JAX.
+XLA fuses the nearest-particle distance calculation into one `kInput` fusion.
+The graphs below are generated from the saved GPU HLO: instruction names,
+shapes, and operand edges are extracted directly from the compiler dumps.
+The left panel shows the distance subgraph before optimization; the right
+expands the actual `%fused_reduce.1` computation after optimization.
 
-![Optimized HLO comparison of one Walk on Spheres hop in JAX and JAX + Pallas](docs/hlo/walk-hop-comparison.png)
+![Actual HLO dependency graphs before optimization and inside the distance fusion](docs/hlo/distance-fusion.png)
 
-The annotated view collapses tuple, copy and hop-counter plumbing; the kernel
-inset shows source logic. Download the [SVG](docs/hlo/walk-hop-comparison.svg)
-or [PDF](docs/hlo/walk-hop-comparison.pdf), or inspect the full optimized HLO for
-[JAX](docs/hlo/jax-optimized.hlo) and [JAX + Pallas](docs/hlo/pallas-optimized.hlo).
+The fused computation includes subtraction, squaring, coordinate summation,
+masking, minimum reduction, and square root. Its logical
+`f32[4096,4096,2]` difference array represents 128 MiB, but remains internal to
+the fusion rather than becoming a separate output buffer between operations.
+The before graph is compiler IR; its nodes do not imply separate GPU launches.
+
+Open the [SVG](docs/hlo/distance-fusion.svg) to zoom in. The
+[generator](docs/hlo/distance_fusion.py), extracted
+[instructions and edges](docs/hlo/distance-fusion.json), and Graphviz sources
+([before](docs/hlo/distance-before.dot), [fused](docs/hlo/distance-fused.dot))
+are included. Full compiler dumps: [before optimization](docs/hlo/jax-before.hlo)
+and [after optimization](docs/hlo/jax-optimized.hlo).

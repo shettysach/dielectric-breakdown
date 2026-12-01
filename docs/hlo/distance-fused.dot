@@ -1,0 +1,33 @@
+digraph hlo {
+rankdir=TB;
+"param_2.745" [label="param_2.745\nparameter\npred[4096]"];
+"param_2.745" -> "broadcast_in_dim.94.3";
+"broadcast_in_dim.94.3" [label="broadcast_in_dim.94.3\nbroadcast\npred[4096,4096]"];
+"param_1.1124" [label="param_1.1124\nparameter\nf32[4096,2]"];
+"param_1.1124" -> "sub.36.7";
+"sub.36.7" [label="sub.36.7\nbroadcast\nf32[4096,4096,2]"];
+"param_0.838" [label="param_0.838\nparameter\nf32[4096,2]"];
+"param_0.838" -> "sub.39.7";
+"sub.39.7" [label="sub.39.7\nbroadcast\nf32[4096,4096,2]"];
+"sub.36.7" -> "sub.40.7";
+"sub.39.7" -> "sub.40.7";
+"sub.40.7" [label="sub.40.7\nsubtract\nf32[4096,4096,2]"];
+"sub.40.7" -> "integer_pow.2.5";
+"integer_pow.2.5" [label="integer_pow.2.5\nmultiply\nf32[4096,4096,2]"];
+"constant_173_1" [label="constant_173_1\nconstant\nf32[]"];
+"integer_pow.2.5" -> "reduce_sum.30.5";
+"constant_173_1" -> "reduce_sum.30.5";
+"reduce_sum.30.5" [label="reduce_sum.30.5\nreduce\nf32[4096,4096]"];
+"constant_172_2" [label="constant_172_2\nconstant\nf32[]"];
+"constant_172_2" -> "broadcast_in_dim.95.3";
+"broadcast_in_dim.95.3" [label="broadcast_in_dim.95.3\nbroadcast\nf32[4096,4096]"];
+"broadcast_in_dim.94.3" -> "select_n.29.3";
+"reduce_sum.30.5" -> "select_n.29.3";
+"broadcast_in_dim.95.3" -> "select_n.29.3";
+"select_n.29.3" [label="select_n.29.3\nselect\nf32[4096,4096]"];
+"select_n.29.3" -> "reduce_min.14.3";
+"constant_172_2" -> "reduce_min.14.3";
+"reduce_min.14.3" [label="reduce_min.14.3\nreduce\nf32[4096]"];
+"reduce_min.14.3" -> "sqrt.8.1";
+"sqrt.8.1" [label="sqrt.8.1\nsqrt\nf32[4096]"];
+}

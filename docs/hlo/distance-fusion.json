@@ -1,0 +1,188 @@
+{
+  "distance-before": {
+    "instructions": {
+      "broadcast_in_dim.70": "  broadcast_in_dim.70 = f32[1,4096,2]{2,1,0} reshape(get-tuple-element.15)",
+      "sub.34": "  sub.34 = f32[1,4096,2]{2,1,0} broadcast(broadcast_in_dim.70), dimensions={0,1,2}",
+      "sub.35": "  sub.35 = f32[4096,2]{1,0} reshape(sub.34)",
+      "sub.36": "  sub.36 = f32[4096,4096,2]{2,1,0} broadcast(sub.35), dimensions={1,2}",
+      "broadcast_in_dim.69": "  broadcast_in_dim.69 = f32[4096,1,2]{2,1,0} reshape(jit__where_.5)",
+      "sub.37": "  sub.37 = f32[4096,1,2]{2,1,0} broadcast(broadcast_in_dim.69), dimensions={0,1,2}",
+      "sub.38": "  sub.38 = f32[4096,2]{1,0} reshape(sub.37)",
+      "sub.39": "  sub.39 = f32[4096,4096,2]{2,1,0} broadcast(sub.38), dimensions={0,2}",
+      "sub.40": "  sub.40 = f32[4096,4096,2]{2,1,0} subtract(sub.36, sub.39)",
+      "integer_pow.2": "  integer_pow.2 = f32[4096,4096,2]{2,1,0} multiply(sub.40, sub.40)",
+      "constant.173": "  constant.173 = f32[] constant(0)",
+      "reduce_sum.30": "  reduce_sum.30 = f32[4096,4096]{1,0} reduce(integer_pow.2, constant.173), dimensions={2}, to_apply=region_5.16",
+      "constant.172": "  constant.172 = f32[] constant(inf)",
+      "vmap_jit__where__.2": "  vmap_jit__where__.2 = f32[4096,4096]{1,0} call(lt.14, reduce_sum.30, constant.172), to_apply=_where.2",
+      "reduce_min.14": "  reduce_min.14 = f32[4096]{0} reduce(vmap_jit__where__.2, constant.172), dimensions={1}, to_apply=region_6.17",
+      "sqrt.8": "  sqrt.8 = f32[4096]{0} sqrt(reduce_min.14)",
+      "get-tuple-element.15": "  get-tuple-element.15 = f32[4096,2]{1,0} get-tuple-element(arg_tuple.1), index=5",
+      "jit__where_.5": "  jit__where_.5 = f32[4096,2]{1,0} call(broadcast_in_dim.68, add.222, get-tuple-element.10), to_apply=_where_3.15",
+      "lt.14": "  lt.14 = pred[4096]{0} compare(iota.2, broadcast.77), direction=LT"
+    },
+    "edges": [
+      [
+        "get-tuple-element.15",
+        "broadcast_in_dim.70"
+      ],
+      [
+        "broadcast_in_dim.70",
+        "sub.34"
+      ],
+      [
+        "sub.34",
+        "sub.35"
+      ],
+      [
+        "sub.35",
+        "sub.36"
+      ],
+      [
+        "jit__where_.5",
+        "broadcast_in_dim.69"
+      ],
+      [
+        "broadcast_in_dim.69",
+        "sub.37"
+      ],
+      [
+        "sub.37",
+        "sub.38"
+      ],
+      [
+        "sub.38",
+        "sub.39"
+      ],
+      [
+        "sub.36",
+        "sub.40"
+      ],
+      [
+        "sub.39",
+        "sub.40"
+      ],
+      [
+        "sub.40",
+        "integer_pow.2"
+      ],
+      [
+        "integer_pow.2",
+        "reduce_sum.30"
+      ],
+      [
+        "constant.173",
+        "reduce_sum.30"
+      ],
+      [
+        "lt.14",
+        "vmap_jit__where__.2"
+      ],
+      [
+        "reduce_sum.30",
+        "vmap_jit__where__.2"
+      ],
+      [
+        "constant.172",
+        "vmap_jit__where__.2"
+      ],
+      [
+        "vmap_jit__where__.2",
+        "reduce_min.14"
+      ],
+      [
+        "constant.172",
+        "reduce_min.14"
+      ],
+      [
+        "reduce_min.14",
+        "sqrt.8"
+      ]
+    ]
+  },
+  "distance-fused": {
+    "instructions": {
+      "param_2.745": "  %param_2.745 = pred[4096]{0} parameter(2)",
+      "broadcast_in_dim.94.3": "  %broadcast_in_dim.94.3 = pred[4096,4096]{1,0} broadcast(%param_2.745), dimensions={1}, metadata={op_name=\"jit(solve)/while/body/vmap(jit(_where))/broadcast_in_dim\" stack_frame_id=31}",
+      "param_1.1124": "  %param_1.1124 = f32[4096,2]{1,0} parameter(1)",
+      "sub.36.7": "  %sub.36.7 = f32[4096,4096,2]{2,1,0} broadcast(%param_1.1124), dimensions={1,2}, metadata={op_name=\"jit(solve)/while/body/vmap()/sub\" stack_frame_id=34}",
+      "param_0.838": "  %param_0.838 = f32[4096,2]{1,0} parameter(0)",
+      "sub.39.7": "  %sub.39.7 = f32[4096,4096,2]{2,1,0} broadcast(%param_0.838), dimensions={0,2}, metadata={op_name=\"jit(solve)/while/body/vmap()/sub\" stack_frame_id=34}",
+      "sub.40.7": "  %sub.40.7 = f32[4096,4096,2]{2,1,0} subtract(%sub.36.7, %sub.39.7), metadata={op_name=\"jit(solve)/while/body/vmap()/sub\" stack_frame_id=34}",
+      "integer_pow.2.5": "  %integer_pow.2.5 = f32[4096,4096,2]{2,1,0} multiply(%sub.40.7, %sub.40.7), metadata={op_name=\"jit(solve)/while/body/vmap()/integer_pow\" stack_frame_id=33}",
+      "constant_173_1": "  %constant_173_1 = f32[] constant(0)",
+      "reduce_sum.30.5": "  %reduce_sum.30.5 = f32[4096,4096]{1,0} reduce(%integer_pow.2.5, %constant_173_1), dimensions={2}, to_apply=%region_0.1, metadata={op_name=\"jit(solve)/while/body/vmap()/reduce_sum\" stack_frame_id=32}",
+      "constant_172_2": "  %constant_172_2 = f32[] constant(inf)",
+      "broadcast_in_dim.95.3": "  %broadcast_in_dim.95.3 = f32[4096,4096]{1,0} broadcast(%constant_172_2), dimensions={}, metadata={op_name=\"jit(solve)/while/body/vmap(jit(_where))/broadcast_in_dim\" stack_frame_id=31}",
+      "select_n.29.3": "  %select_n.29.3 = f32[4096,4096]{1,0} select(%broadcast_in_dim.94.3, %reduce_sum.30.5, %broadcast_in_dim.95.3), metadata={op_name=\"jit(solve)/while/body/vmap(jit(_where))/select_n\" stack_frame_id=31}",
+      "reduce_min.14.3": "  %reduce_min.14.3 = f32[4096]{0} reduce(%select_n.29.3, %constant_172_2), dimensions={1}, to_apply=%region_1.3, metadata={op_name=\"jit(solve)/while/body/vmap()/reduce_min\" stack_frame_id=30}",
+      "sqrt.8.1": "  ROOT %sqrt.8.1 = f32[4096]{0} sqrt(%reduce_min.14.3), metadata={op_name=\"jit(solve)/while/body/vmap()/sqrt\" stack_frame_id=29}"
+    },
+    "edges": [
+      [
+        "param_2.745",
+        "broadcast_in_dim.94.3"
+      ],
+      [
+        "param_1.1124",
+        "sub.36.7"
+      ],
+      [
+        "param_0.838",
+        "sub.39.7"
+      ],
+      [
+        "sub.36.7",
+        "sub.40.7"
+      ],
+      [
+        "sub.39.7",
+        "sub.40.7"
+      ],
+      [
+        "sub.40.7",
+        "integer_pow.2.5"
+      ],
+      [
+        "integer_pow.2.5",
+        "reduce_sum.30.5"
+      ],
+      [
+        "constant_173_1",
+        "reduce_sum.30.5"
+      ],
+      [
+        "constant_172_2",
+        "broadcast_in_dim.95.3"
+      ],
+      [
+        "broadcast_in_dim.94.3",
+        "select_n.29.3"
+      ],
+      [
+        "reduce_sum.30.5",
+        "select_n.29.3"
+      ],
+      [
+        "broadcast_in_dim.95.3",
+        "select_n.29.3"
+      ],
+      [
+        "select_n.29.3",
+        "reduce_min.14.3"
+      ],
+      [
+        "constant_172_2",
+        "reduce_min.14.3"
+      ],
+      [
+        "reduce_min.14.3",
+        "sqrt.8.1"
+      ]
+    ]
+  },
+  "inputs": {
+    "jax-before.hlo": "cad2e2a4e42d812e933c0d74922c1fc35fd41ece35764dc9c1109abf33723c6e",
+    "jax-optimized.hlo": "bfb20f2f89566dae48d1392f5b8165b1f3afa3d0b86316e60dadc1db94fa0518"
+  }
+}
