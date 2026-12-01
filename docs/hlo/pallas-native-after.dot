@@ -1,0 +1,117 @@
+digraph G {
+rankdir = TB;
+compound = true;
+label = <<b><br/>Computation pallas_distance_after<br/>ENTRY computation</b>>;
+labelloc = t;
+// Disable the tooltip.  Interestingly, "" doesn't work!
+tooltip = " ";
+// DOT graphs accept a stylesheet as a URI.  So naturally, an inline
+// stylesheet is a data URI!
+stylesheet=<
+  data:text/css,
+  @import url(https://fonts.googleapis.com/css?family=Roboto:400,700);
+  svg text {
+    font-family: 'Roboto';
+    font-size: 12px;
+  }
+
+    %23node8:hover ~ %23edge8 text { fill: %231976d2; }
+  %23node8:hover ~ %23edge8 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node8:hover ~ %23edge8 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node9:hover ~ %23edge8 text { fill: %23d32f2f; }
+  %23node9:hover ~ %23edge8 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node9:hover ~ %23edge8 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node1:hover ~ %23edge5 text { fill: %231976d2; }
+  %23node1:hover ~ %23edge5 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node1:hover ~ %23edge5 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node8:hover ~ %23edge5 text { fill: %23d32f2f; }
+  %23node8:hover ~ %23edge5 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node8:hover ~ %23edge5 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node3:hover ~ %23edge6 text { fill: %231976d2; }
+  %23node3:hover ~ %23edge6 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node3:hover ~ %23edge6 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node8:hover ~ %23edge6 text { fill: %23d32f2f; }
+  %23node8:hover ~ %23edge6 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node8:hover ~ %23edge6 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node6:hover ~ %23edge4 text { fill: %231976d2; }
+  %23node6:hover ~ %23edge4 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node6:hover ~ %23edge4 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node7:hover ~ %23edge4 text { fill: %23d32f2f; }
+  %23node7:hover ~ %23edge4 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node7:hover ~ %23edge4 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node7:hover ~ %23edge7 text { fill: %231976d2; }
+  %23node7:hover ~ %23edge7 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node7:hover ~ %23edge7 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node8:hover ~ %23edge7 text { fill: %23d32f2f; }
+  %23node8:hover ~ %23edge7 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node8:hover ~ %23edge7 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23clust1:hover ~ %23edge7 text { fill: %231976d2; }
+  %23clust1:hover ~ %23edge7 path { stroke: %231976d2; stroke-width: .2em; }
+  %23clust1:hover ~ %23edge7 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node2:hover ~ %23edge1 text { fill: %231976d2; }
+  %23node2:hover ~ %23edge1 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node2:hover ~ %23edge1 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node3:hover ~ %23edge1 text { fill: %23d32f2f; }
+  %23node3:hover ~ %23edge1 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node3:hover ~ %23edge1 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node5:hover ~ %23edge3 text { fill: %231976d2; }
+  %23node5:hover ~ %23edge3 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node5:hover ~ %23edge3 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node6:hover ~ %23edge3 text { fill: %23d32f2f; }
+  %23node6:hover ~ %23edge3 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node6:hover ~ %23edge3 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23node4:hover ~ %23edge2 text { fill: %231976d2; }
+  %23node4:hover ~ %23edge2 path { stroke: %231976d2; stroke-width: .2em; }
+  %23node4:hover ~ %23edge2 polygon { fill: %231976d2; stroke: %231976d2; stroke-width: .2em; }
+
+  %23node5:hover ~ %23edge2 text { fill: %23d32f2f; }
+  %23node5:hover ~ %23edge2 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23node5:hover ~ %23edge2 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+  %23clust1:hover ~ %23edge2 text { fill: %23d32f2f; }
+  %23clust1:hover ~ %23edge2 path { stroke: %23d32f2f; stroke-width: .2em; }
+  %23clust1:hover ~ %23edge2 polygon { fill: %23d32f2f; stroke: %23d32f2f; stroke-width: .2em; }
+
+>
+
+655418112 [label=<<b>Parameter 0</b><br/>f32[4096,2]{1,0}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+655522784 [label=<<b>Parameter 1</b><br/>f32[4096,2]{0,1}>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+655523792 [label=<<b>bitcast.10.0</b><br/>f32[2,4096]{1,0}>, shape=rect, tooltip="jit(solve)/while/body/platform/transpose", style="filled", fontcolor="black", color="#9e9e9e", fillcolor="white"];
+655525392 [label=<<b>Parameter 2</b><br/>s32[4096]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+subgraph cluster_655504368 {
+style="rounded,filled,bold"; fillcolor="#f5f5f5"; color="#c2c2c2;"
+label = <Fused expression for <b>loop_convert_fusion</b><br/>loop fusion<br/>kind=kLoop>;
+labelloc = t;
+tooltip = " ";
+655503792 [label=<<b>Parameter 0</b><br/>s32[4096]>, shape=rect, tooltip="", style="filled", fontcolor="black", color="#c88719", fillcolor="#ffb74d"];
+655508688 [label=<<b>lt.12.3</b><br/>compare<br/>direction=LT<br/>pred[4096]<br/><b>operand 1</b> = s32[4096] 0>, shape=rect, tooltip="jit(solve)/while/body/lt", style="filled", fontcolor="black", color="#9e9e9e", fillcolor="white"];
+652945488 [label=<<b>convert_element_type.2.1</b><br/>s32[4096]>, shape=rect, tooltip="jit(solve)/while/body/convert_element_type", style="filled", fontcolor="black", color="#9e9e9e", fillcolor="white"];
+
+}  // cluster_655504368
+
+655510208 [label=<<b>mpmd_map.2</b><br/>custom-call<br/>custom_call_target=&quot;mosaic_gpu_v2&quot;<br/>operand_layout_constraints={f32[4096,2]{1,0}, f32[2,4096]{1,0}, s32[], s32[4096]{0}}<br/>api_version=API_VERSION_TYPED_FFI<br/>f32[4096]<br/><b>operand 2</b> = s32[] 4096>, shape=rect, tooltip="jit(solve)/while/body/platform/kernel/mpmd_map", style="filled", fontcolor="white", color="#005005", fillcolor="#2e7d32"];
+cluster_655504608 [label=<ROOT>, shape=circle, tooltip=" ", style="filled", fontcolor="black", color="#8c7b75", fillcolor="#bcaaa4"];
+655522784 -> 655523792 [arrowhead=normal tooltip="get-tuple-element.52 -> bitcast.10.0" ];
+655525392 -> 655503792 [arrowhead=normal tooltip="get-tuple-element.42 -> param_0.482" ];
+655503792 -> 655508688 [arrowhead=normal tooltip="param_0.482 -> lt.12.3"  headlabel="0", labeldistance=2];
+655508688 -> 652945488 [arrowhead=normal tooltip="lt.12.3 -> convert_element_type.2.1" ];
+655418112 -> 655510208 [arrowhead=normal tooltip="fusion.79 -> mpmd_map.2"  headlabel="0", labeldistance=2];
+655523792 -> 655510208 [arrowhead=normal tooltip="bitcast.10.0 -> mpmd_map.2"  headlabel="1", labeldistance=2];
+652945488 -> 655510208 [arrowhead=normal tooltip="convert_element_type.2.1 -> mpmd_map.2"  headlabel="3", labeldistance=2];
+655510208 -> cluster_655504608 [tooltip=" "];
+}

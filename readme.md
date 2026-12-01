@@ -100,3 +100,38 @@ Click either image to open its SVG and zoom in. Native Graphviz sources:
 [after](docs/hlo/distance-native-after.dot). Full compiler dumps:
 [before optimization](docs/hlo/jax-before.hlo) and
 [after optimization](docs/hlo/jax-optimized.hlo).
+
+### Pallas distance kernel
+
+Pallas lowers the distance calculation to a `mosaic_gpu_v2` custom call.
+These native XLA graphs show the inputs to that call before and after
+optimization, using the same 4,096 particles and 4,096 walks as above.
+External walk positions, particle positions, and walk statuses are exposed as
+parameters in the extracted subgraphs.
+
+<table>
+  <tr>
+    <th>Before optimization</th>
+    <th>After optimization</th>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/hlo/pallas-native-before.svg"><img src="docs/hlo/pallas-native-before.png" alt="Native XLA graph of Pallas distance inputs before optimization" width="100%"></a></td>
+    <td width="50%"><a href="docs/hlo/pallas-native-after.svg"><img src="docs/hlo/pallas-native-after.png" alt="Native XLA graph of the optimized Pallas distance custom call and active-mask fusion" width="100%"></a></td>
+  </tr>
+</table>
+
+At this size, no padding is needed: XLA removes the three identity padding
+calls. The particle transpose is represented by a layout-aware bitcast at the
+call boundary, and the walk-status comparison (`status < 0`) and integer
+conversion become one loop fusion. The custom distance kernel remains a
+separate call; its arithmetic is not expanded in this HLO graph.
+
+Inside the [Pallas kernel](src/dielectric_breakdown/pallas.py), each block
+handles four walks, reuses particle-coordinate loads, and skips the search
+when all four walks have finished. Those behaviors are specified in the
+kernel source rather than introduced by the HLO fusion pass.
+
+Click either image for its SVG. The [native graph generator](docs/hlo/pallas_native.py)
+retains extracted HLO and DOT beside the images. Full compiler dumps:
+[before optimization](docs/hlo/pallas-before.hlo) and
+[after optimization](docs/hlo/pallas-optimized.hlo).
