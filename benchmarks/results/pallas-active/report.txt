@@ -1,0 +1,51 @@
+PALLAS FINISHED-GROUP SKIPPING
+RTX 5090; CUDA graph loop capture enabled for all variants.
+Same frozen inputs as the scaling benchmark: one cluster seed, three batches
+of 32 queries per size, 128 walks/query, epsilon .01, maximum 512 hops.
+Five warmups and 30 interleaved timing rounds per batch/backend; 90 timings
+per cell. Each round randomly permutes all batch/backend cases. The previous
+Pallas source is loaded from baseline-commit.txt; the baseline adapter ignores
+the new active hint. JAX is remeasured alongside both Pallas implementations.
+No geometry, sample budget, RNG or stopping criterion changes.
+
+Count | Before ms | After ms | JAX ms | Before/after [95% bootstrap CI]
+256 | 0.907 | 0.921 | 0.839 | 0.985x [0.977, 0.990]
+512 | 0.867 | 0.884 | 0.809 | 0.981x [0.968, 0.995]
+1024 | 0.899 | 0.885 | 0.836 | 1.016x [1.004, 1.020]
+2048 | 0.888 | 0.857 | 0.873 | 1.036x [1.026, 1.045]
+4096 | 1.044 | 0.932 | 1.231 | 1.119x [1.104, 1.125]
+
+Intervals resample query batches and paired rounds; they are conditional on
+this cluster seed, GPU and session, not universal performance guarantees.
+
+CORRECTNESS
+All 450 paired timed solves match the old Pallas potential, unfinished fraction
+and maximum hop count exactly. All 30 paired reference solves at 8192 walks,
+epsilon .002 and max_hops 2048 also match exactly, covering every saved query
+batch at every size. No hop extension or walk-budget reduction was used.
+The masked API returns infinity for inactive queries, including on fallback
+devices. Tests cover mixed masks, wholly finished groups, all-active/all-inactive
+batches, padded lengths, capacity masking, analytic voltage and seeded growth.
+All 14 simulation/CLI/Pallas tests pass on CPU and GPU.
+
+GROWTH
+255 attachments, capacity 1024, seed 7, eta .65, radius 1, outer radius 320,
+32 candidates, 128 walkers, epsilon .01, max_hops 512, Pallas backend.
+One warmup and five timed complete growth runs per variant; compilation excluded.
+Median 0.219928 s -> 0.210366 s.
+All final state fields, RNG state and history arrays match exactly. The growth
+runs were measured sequentially, not interleaved; these timings are supporting
+evidence for this workload rather than a broad growth-speed claim.
+
+IMPLEMENTATION AND LIMITS
+A uniform GPU-block branch bypasses coordinate loads and distance reductions
+when all four walks in that block have finished. Mixed groups still compute
+their four distances. Query indices stay fixed: no compaction, no serial batching.
+Small-case Pallas overhead increased slightly; the default JAX backend remains
+unchanged. Benefits are larger at 4096 particles, where distance work costs more.
+No rendering or visualization was generated. The original scaling report remains
+a record of the earlier implementation and is not overwritten by this experiment.
+
+REPRODUCE
+XLA_FLAGS=--xla_gpu_enable_command_buffer=+WHILE UV_CACHE_DIR=/tmp/dielectric-uv-cache XLA_PYTHON_CLIENT_PREALLOCATE=false uv run --extra cuda --extra pallas --no-sync python benchmarks/pallas_active.py
+UV_CACHE_DIR=/tmp/dielectric-uv-cache uv run --no-sync python benchmarks/summarize_pallas_active.py

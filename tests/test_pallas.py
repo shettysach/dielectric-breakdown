@@ -28,6 +28,20 @@ class PallasTests(unittest.TestCase):
         np.testing.assert_array_equal(
             jax.jit(cluster_distance)(queries, positions, jnp.int32(1)), [3., 0.])
 
+    def test_active_mask_handles_finished_groups_and_padding(self):
+        positions = jnp.zeros((129, 2)).at[:2].set(jnp.array([[10., 0.], [13., 0.]]))
+        queries = jnp.arange(18, dtype=jnp.float32).reshape(9, 2)
+        expected = dbm.cluster_distance(queries, positions, jnp.int32(2))
+        for active in (
+            jnp.ones(9, dtype=bool),
+            jnp.zeros(9, dtype=bool),
+            jnp.arange(9) % 3 == 0,
+            jnp.arange(9) == 8,
+        ):
+            actual = jax.jit(cluster_distance)(queries, positions, jnp.int32(2), active=active)
+            np.testing.assert_allclose(actual[active], expected[active], rtol=2e-6)
+            self.assertTrue(bool(jnp.all(jnp.isinf(actual[~active]))))
+
     def test_random_distances_match_reference(self):
         key1, key2 = jax.random.split(jax.random.key(9))
         positions = jax.random.normal(key1, (193, 2))

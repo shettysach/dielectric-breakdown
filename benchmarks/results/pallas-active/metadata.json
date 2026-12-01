@@ -1,0 +1,13 @@
+{
+  "baseline_commit": "55ba8c766deca918fe400519333507a920f06829",
+  "device": "[CudaDevice(id=0)]",
+  "warmups": 5,
+  "repeats": 30,
+  "query_batches": 3,
+  "seed": 20261202,
+  "current_hashes": {
+    "src/dielectric_breakdown/pallas.py": "46f23f269a961e29db9dfabee6ae1acdd2ae58e1ed6684c1d4ce007e1efb4ba1",
+    "src/dielectric_breakdown/off_lattice.py": "d67516bb12d872fc795191de89eb4aacc493667cde70315f3e9f4f1638210c87"
+  },
+  "gpu": "Tue Dec  1 10:35:25 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        Off |   00000000:01:00.0  On |                  N/A |\n|  0%   41C    P8             21W /  600W |     964MiB /  32607MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A          369738      G   /usr/bin/gnome-shell                    125MiB |\n|    0   N/A  N/A          370189      G   /usr/bin/Xwayland                         8MiB |\n|    0   N/A  N/A          371171    C+G   /usr/bin/ptyxis                          68MiB |\n|    0   N/A  N/A         1097138      G   /usr/bin/gnome-shell                     94MiB |\n|    0   N/A  N/A         1097517      G   /usr/bin/Xwayland                         8MiB |\n|    0   N/A  N/A         1099799    C+G   /usr/bin/ptyxis                          68MiB |\n|    0   N/A  N/A         1337022      C   ...ic-breakdown/.venv/bin/python        508MiB |\n+-----------------------------------------------------------------------------------------+\n"
+}

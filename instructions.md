@@ -124,6 +124,9 @@ clusters and 3D retain the JAX implementation. Mosaic GPU needs a supported
 NVIDIA architecture (tested here on the RTX 5090). JAX remains the default:
 the Pallas prototype has not shown a consistent solve-time advantage. Rounding
 differences can change hop counts, so exact seeded trajectories are not promised.
+The Pallas kernel skips particle loads for groups of four finished walks without
+compacting the query batch. Its standalone `cluster_distance` accepts an optional
+`active` mask and returns infinity for inactive queries on every device.
 
 Import the simulation with `from dielectric_breakdown import off_lattice`.
 Use `off_lattice.initialize(capacity, dimensions=2, seed=0)` to start a run and

@@ -1,4 +1,5 @@
 !results/*.json
+!results/pallas-active/*.json
 !results/scaling-2026-12-01/*.json
 results/cuda-toolkit/
 results/profile/

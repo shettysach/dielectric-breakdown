@@ -9,33 +9,48 @@ from jax.pallas import mosaic_gpu as mgpu
 from .off_lattice import cluster_distance as reference_distance
 
 
-def _cuda_distance(points, positions, count):
+def _cuda_distance(points, positions, count, active):
     capacity = pl.next_power_of_2(len(positions))
     queries = (len(points) + 3) // 4 * 4
     # Contiguous coordinate vectors let each block reuse its particle loads.
     centers = jnp.pad(positions.T, ((0, 0), (0, capacity - len(positions))))
     starts = jnp.pad(points, ((0, queries - len(points)), (0, 0)))
+    active = jnp.pad(active, (0, queries - len(points)))
 
     @mgpu.kernel(
         out_type=jax.ShapeDtypeStruct((queries,), points.dtype),
         grid=(queries // 4,),
         grid_names=("query_group",),
     )
-    def kernel(q, p, n, out):
+    def kernel(q, p, n, live, out):
         group = lax.axis_index("query_group")
-        x, y = p[0, :], p[1, :]
-        occupied = jnp.arange(capacity) < n[()]
         for offset in range(4):
-            index = 4 * group + offset
-            dx, dy = x - q[index, 0], y - q[index, 1]
-            squared = jnp.where(occupied, dx * dx + dy * dy, jnp.inf)
-            out[index] = jnp.sqrt(jnp.min(squared))
+            out[4 * group + offset] = jnp.inf
 
-    return kernel(starts, centers, count)[:len(points)]
+        # Uniform block branch: finished groups never load particle coordinates.
+        @pl.when(sum(live[4 * group + i] for i in range(4)) != 0)
+        def search():
+            x, y = p[0, :], p[1, :]
+            occupied = jnp.arange(capacity) < n[()]
+            for offset in range(4):
+                index = 4 * group + offset
+                dx, dy = x - q[index, 0], y - q[index, 1]
+                squared = jnp.where(occupied, dx * dx + dy * dy, jnp.inf)
+                out[index] = jnp.where(live[index] != 0, jnp.sqrt(jnp.min(squared)), jnp.inf)
+
+    return kernel(starts, centers, count, active)[:len(points)]
 
 
-def cluster_distance(points, positions, count):
-    """Nearest occupied center distance, using Mosaic GPU for float32 2D CUDA."""
+def _reference_distance(points, positions, count, active):
+    return jnp.where(active != 0, reference_distance(points, positions, count), jnp.inf)
+
+
+def cluster_distance(points, positions, count, *, active=None):
+    """Nearest occupied center distance; inactive queries return infinity."""
+    if active is None:
+        active = jnp.ones(len(points), dtype=jnp.int32)
+    else:
+        active = jnp.asarray(active, dtype=jnp.int32)
     if (
         points.shape[-1] != 2
         or points.dtype != jnp.float32
@@ -43,7 +58,7 @@ def cluster_distance(points, positions, count):
         or len(positions) < 128
         or not len(points)
     ):
-        return reference_distance(points, positions, count)
+        return _reference_distance(points, positions, count, active)
     return lax.platform_dependent(
-        points, positions, count, cuda=_cuda_distance, default=reference_distance
+        points, positions, count, active, cuda=_cuda_distance, default=_reference_distance
     )

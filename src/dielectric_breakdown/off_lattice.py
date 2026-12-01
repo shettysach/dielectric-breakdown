@@ -126,9 +126,11 @@ def estimate_potential(
     starts = jnp.repeat(queries, walkers, axis=0)
 
     def classify(points, status):
-        # Query all walks in parallel. Compacting unfinished walks into small
-        # sequential batches costs more on GPU than the extra distance work.
-        inner = distance(points, positions, count) - particle_radius
+        # Pallas can skip finished groups inside the kernel without compaction.
+        if distance_backend == "pallas":
+            inner = distance(points, positions, count, active=status < 0) - particle_radius
+        else:
+            inner = distance(points, positions, count) - particle_radius
         outer, enclosure = _electrode_clearances(
             points, outer_radius, particle_radius, geometry
         )
