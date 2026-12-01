@@ -1,0 +1,21 @@
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "dielectric-breakdown"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "jax",
+    "numpy",
+]
+
+[project.scripts]
+dielectric-breakdown = "dielectric_breakdown.cli:main"
+dielectric-render = "dielectric_breakdown.render:main"
+
+[project.optional-dependencies]
+render = [
+    "pillow>=13.0.0",
+]

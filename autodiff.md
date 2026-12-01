@@ -1,0 +1,6 @@
+# Autodiff alternative for DBM growth
+
+3. **Estimate the harmonic potential and electric field.** Center a circle at each candidate that fits inside the insulating region. Use the first hop of each Walk on Spheres probe to sample its circumference. The boundary voltage reached by each probe estimates the voltage at its first-hop point. Use the Poisson kernel to combine those samples into a local voltage estimate. With the circle and samples fixed, use `jax.grad` with respect to the evaluation point at the center. The electric field is the negative of that gradient. [Sawhney & Crane, *Monte Carlo Geometry Processing*](https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Sawhney20.pdf#page=5)
+4. **Assign field-based growth weights and sample an attachment.** Raise the estimated field magnitude at each valid candidate center to the power η. Sample one candidate with probability proportional to its weight. The field at the candidate center approximates the field at the cluster surface.
+
+The field estimate reuses the same walks and adds a small amount of arithmetic per walk. Short first hops near the cluster can amplify sampling noise. Use the exact field around a single circular seed to check accuracy as the number of walks increases, and compare runtime against voltage weighting at the same walk count.
