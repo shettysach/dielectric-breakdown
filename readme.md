@@ -31,16 +31,43 @@ batch independent work, and `lax.while_loop` / `lax.scan` to run loops on the
 device. `jax.grad` also lets us differentiate the growth probabilities with
 respect to η for a fixed candidate batch.
 
+CPU path
+
+```text
+Python / JAX
+  → jaxpr
+  → StableHLO (MLIR)
+  → Optimized XLA HLO
+  → XLA:CPU
+  → LLVM IR
+  → LLVM target code generation
+  → Native CPU machine code (x86-64 / ARM64)
+```
+
 NVIDIA RTX 5090 path
 
 ```text
-Python / JAX → StableHLO → optimized HLO → LLVM / NVVM → PTX → ptxas → cubin (SASS)
+Python / JAX
+  → jaxpr
+  → StableHLO (MLIR)
+  → Optimized XLA HLO
+  → GPU code generation (native XLA / Triton / Mosaic GPU)
+  → LLVM IR / NVVM
+  → PTX
+  → ptxas
+  → cubin (SASS)
 ```
 
-Google TPU path
+Google TPU v5e path
 
 ```text
-Python / JAX → StableHLO → optimized HLO → TPU LLO → TPU machine code (VLIW)
+Python / JAX
+  → jaxpr
+  → StableHLO (MLIR)
+  → Optimized XLA HLO
+  → XLA:TPU
+  → LLO
+  → VLIW
 ```
 
 These are simplified paths: a compiled GPU solve can also call existing
@@ -151,13 +178,14 @@ retains extracted HLO and DOT beside the images. Full compiler dumps:
 
 ## Benchmark
 
+### NVIDIA GeForce RTX 5090
+
 We compare **[WoSX](https://github.com/nv-tlabs/wosx)** (the CUDA baseline), **JAX** (the compiled array
 implementation), and **JAX + Pallas** (the same JAX solver with the custom
 distance kernel). Solve timing uses frozen clusters and identical query
 positions, with inputs resident on the accelerator. Compilation and warmup are excluded;
 timed calls are synchronized to measure completed work.
 
-### NVIDIA GeForce RTX 5090
 
 #### Particle scaling
 
