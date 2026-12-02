@@ -302,3 +302,23 @@ In Colab, select **Runtime → Change runtime type → TPU**, then check
 so record the TPU model, device count, and JAX version with the results. Compare
 the same frozen inputs and walk budgets, warm up before timing, and synchronize
 with `block_until_ready()` to measure completed solves.
+
+## Related frameworks, compilers, and languages
+
+### Contemporaries
+
+- **[PyTorch + TorchInductor](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler.html):** `torch.compile` captures PyTorch computations and uses TorchInductor by default to generate optimized code.
+- **[tinygrad](https://github.com/tinygrad/tinygrad):** A compact tensor framework with autograd and its own intermediate representation and compiler.
+- **[Luminal](https://github.com/luminal-ai/luminal):** An inference compiler that also integrates as a PyTorch compiler backend.
+- **[Vx](https://github.com/vx-lang/Vx):** A systems programming language for heterogeneous computing that expresses hardware placement and parallel computation in the language.
+
+### DSLs
+
+- **[Triton](https://triton-lang.org/main/index.html):** A language and compiler for GPU kernels. XLA and TorchInductor can both use Triton in their GPU code-generation paths.
+- **[Pallas](https://docs.jax.dev/en/latest/pallas/):** JAX's kernel-writing DSL, used here for custom nearest-particle kernels on GPU and TPU.
+
+### XLA frontends
+
+- **[PyTorch/XLA](https://docs.pytorch.org/xla/):** Connects PyTorch to XLA, allowing PyTorch computations to run on XLA-supported devices including TPUs.
+- **[TensorFlow + XLA](https://openxla.org/xla):** TensorFlow was the original XLA frontend.
+
