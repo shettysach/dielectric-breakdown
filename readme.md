@@ -311,7 +311,7 @@ with `block_until_ready()` to measure completed solves.
 
 ## Related resources, frameworks, compilers, and languages
 
-[How To Scale Your Model book](https://jax-ml.github.io/scaling-book/) by by Google Deepmind
+[How To Scale Your Model book](https://jax-ml.github.io/scaling-book/) by Google Deepmind
 
 ### Contemporaries
 
