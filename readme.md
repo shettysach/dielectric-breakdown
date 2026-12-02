@@ -174,6 +174,12 @@ retains extracted HLO and DOT beside the images. Full compiler dumps:
 
 ## Benchmark
 
+1. **Particle scaling**
+We use frozen clusters from **256 to 16,384 particles**, with **128 walks per query**. For every walk hop, the solver needs to find the nearest particle, so larger clusters make that search more expensive. Each point summarizes timings across three cluster seeds.
+
+2. **Latency versus accuracy** 
+Here the cluster stays fixed at **4,096 particles**. We increase the walks per query from **32 to 2,048**. More walks generally reduce Monte Carlo sampling error, but also increase the time spent solving.
+
 ### NVIDIA GeForce RTX 5090
 
 We compare **[WoSX](https://github.com/nv-tlabs/wosx)** (the CUDA baseline), **JAX** (the compiled array
