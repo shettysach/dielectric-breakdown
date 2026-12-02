@@ -17,11 +17,14 @@ Original paper - https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.52.10
 
 ## JAX
 
-JAX lets us express the simulation as tensor operations and compile
+[JAX](https://github.com/jax-ml/jax) lets us express the simulation as tensor operations and compile
 it for an accelerator. We use `jax.jit` to compile the computation, `vmap` to
 batch independent work, and `lax.while_loop` / `lax.scan` to run loops on the
 device. `jax.grad` also lets us differentiate the growth probabilities with
 respect to η for a fixed candidate batch.
+
+JAX provides the Python frontend: it traces array operations into a computation that XLA compiles for the target hardware.
+[XLA](https://github.com/openxla/xla) optimizes the computation, for example by fusing operations, and generates code for the target CPU, GPU, or TPU.
 
 CPU path
 
@@ -43,7 +46,7 @@ Python / JAX
   → jaxpr
   → StableHLO (MLIR)
   → Optimized XLA HLO
-  → GPU code generation (native XLA / Triton / Mosaic GPU)
+  → GPU code generation (XLA:GPU / Triton / Mosaic GPU)
   → LLVM IR / NVVM
   → PTX
   → ptxas
@@ -57,7 +60,7 @@ Python / JAX
   → jaxpr
   → StableHLO (MLIR)
   → Optimized XLA HLO
-  → XLA:TPU
+  → TPU code generation (XLA:TPU / Mosaic TPU)
   → LLO
   → VLIW
 ```
@@ -72,13 +75,6 @@ JAX uses the [XLA backend for the selected hardware](https://openxla.org/xla/arc
 The array computation and device loops can target the TPU; the custom Pallas
 kernel needs its separate TPU implementation. The benchmark results below are
 from the RTX 5090 and one TPU v5 lite device on Google Colab.
-
-In Colab, select **Runtime → Change runtime type → TPU**, then check
-`jax.devices()` to record the assigned hardware. Free-tier accelerator
-[availability and limits vary](https://research.google.com/colaboratory/faq.html),
-so record the TPU model, device count, and JAX version with the results. Compare
-the same frozen inputs and walk budgets, warm up before timing, and synchronize
-with `block_until_ready()` to measure completed solves.
 
 ## Algorithm
 
@@ -299,3 +295,10 @@ TPU [metadata](benchmarks/results/tpu-colab/metadata.json),
 [latency–accuracy](benchmarks/results/tpu-colab/latency-accuracy.csv)) are saved
 alongside the plots. Regenerate the TPU figures with
 `uv run --with matplotlib python benchmarks/analyze_tpu.py`.
+
+In Colab, select **Runtime → Change runtime type → TPU**, then check
+`jax.devices()` to record the assigned hardware. Free-tier accelerator
+[availability and limits vary](https://research.google.com/colaboratory/faq.html),
+so record the TPU model, device count, and JAX version with the results. Compare
+the same frozen inputs and walk budgets, warm up before timing, and synchronize
+with `block_until_ready()` to measure completed solves.
