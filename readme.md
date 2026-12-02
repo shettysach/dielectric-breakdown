@@ -309,7 +309,9 @@ so record the TPU model, device count, and JAX version with the results. Compare
 the same frozen inputs and walk budgets, warm up before timing, and synchronize
 with `block_until_ready()` to measure completed solves.
 
-## Related frameworks, compilers, and languages
+## Related resources, frameworks, compilers, and languages
+
+[How to Scale by Google Deepmind](https://jax-ml.github.io/scaling-book/)
 
 ### Contemporaries
 
