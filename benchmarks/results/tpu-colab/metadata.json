@@ -1,0 +1,17 @@
+{
+  "jax": "0.12.1",
+  "jaxlib": "0.12.1",
+  "libtpu": "0.0.53.2",
+  "device": "TPU_0(process=0,(0,0,0,0))",
+  "device_kind": "TPU v5 lite",
+  "devices_used": 1,
+  "rng": "threefry2x32",
+  "seed": 7,
+  "particles": 4096,
+  "queries": 32,
+  "archive_sha256": "81f073c7f5e99e6c117dfa7cf934f3100935d380cd8d29cac75d530816e21dfc",
+  "source_sha256": {
+    "off_lattice.py": "d67516bb12d872fc795191de89eb4aacc493667cde70315f3e9f4f1638210c87",
+    "pallas.py": "e0034bb22bf540a9a04e9b2ef4997568798c117c86dae4249e1da95dfbc27b32"
+  }
+}

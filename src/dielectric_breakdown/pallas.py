@@ -69,7 +69,9 @@ def _tpu_distance(points, positions, count, active, *, interpret=False):
         dx = px[...][:, None] - qx[...][None, :]
         dy = py[...][:, None] - qy[...][None, :]
         occupied = pl.program_id(1) * tile + jnp.arange(tile) < n[()]
-        squared = jnp.where(occupied[:, None], dx * dx + dy * dy, jnp.inf)
+        # Broadcast float penalties: Mosaic cannot reshape this i1 mask.
+        penalty = jnp.where(occupied, jnp.float32(0), jnp.float32(jnp.inf))
+        squared = dx * dx + dy * dy + penalty[:, None]
         minimum[...] = jnp.minimum(minimum[...], jnp.min(squared, axis=0))
 
         @pl.when(pl.program_id(1) == particle_tiles - 1)

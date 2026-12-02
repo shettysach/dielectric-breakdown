@@ -52,7 +52,7 @@ they are not exact equivalents of NVIDIA's PTX and SASS names. See the
 JAX uses the [XLA backend for the selected hardware](https://openxla.org/xla/architecture).
 The array computation and device loops can target the TPU; the custom Pallas
 kernel needs its separate TPU implementation. The benchmark results below are
-from the RTX 5090; TPU measurements are pending.
+from the RTX 5090 and one TPU v5 lite device on Google Colab.
 
 In Colab, select **Runtime → Change runtime type → TPU**, then check
 `jax.devices()` to record the assigned hardware. Free-tier accelerator
@@ -154,10 +154,12 @@ retains extracted HLO and DOT beside the images. Full compiler dumps:
 We compare **[WoSX](https://github.com/nv-tlabs/wosx)** (the CUDA baseline), **JAX** (the compiled array
 implementation), and **JAX + Pallas** (the same JAX solver with the custom
 distance kernel). Solve timing uses frozen clusters and identical query
-positions, with inputs resident on the GPU. Compilation and warmup are excluded;
+positions, with inputs resident on the accelerator. Compilation and warmup are excluded;
 timed calls are synchronized to measure completed work.
 
-### Particle scaling
+### NVIDIA GeForce RTX 5090
+
+#### Particle scaling
 
 Median solve latency on an NVIDIA GeForce RTX 5090 across cluster seeds 7, 17,
 and 27, with 32 query points and 128 walks per query. Each cell summarizes 270
@@ -179,7 +181,7 @@ the lowest baseline solve median at every particle count.
 
 ![Particle scaling](benchmarks/results/presentation-rerun/particle-scaling.png)
 
-### Latency versus accuracy
+#### Latency versus accuracy
 
 At 4,096 particles, we vary the number of walks per query: 32, 128, 512, and
 2,048, using cluster seed 7 and 32 queries per solve. Each point pairs median
@@ -193,3 +195,79 @@ same measured errors in this sweep because they use the same walks and replace
 only the distance calculation.
 
 ![Solve latency versus voltage RMSE at 4,096 particles](benchmarks/results/presentation-rerun/latency-accuracy.png)
+
+### Google Colab TPU v5 lite
+
+The TPU run uses **one JAX device** on Colab's free tier, with JAX/jaxlib
+0.12.1 and libtpu 0.0.53.2. It reuses the GPU benchmark's frozen clusters,
+query positions, walk budgets, and saved accuracy references. Both TPU solvers
+use their TPU compilation paths; the Pallas distance kernel is a separate
+implementation from the GPU kernel.
+
+Each batch has five warmups followed by two seconds of continuous warmup,
+then 30 interleaved timing rounds. Compilation, input transfers, and RNG-key
+creation are excluded. Each timed solve is explicitly synchronized.
+
+#### Particle scaling
+
+With 32 queries and 128 walks per query, each entry pools 270 solves across
+three query batches and cluster seeds 7, 17, and 27. Brackets show the 25th
+and 75th percentiles in milliseconds; the plot shades the same interval.
+
+| Active particles | JAX (ms) | JAX + Pallas (ms) |
+| ---: | ---: | ---: |
+| 256 | 1.475 [1.379, 1.627] | 2.466 [2.297, 2.748] |
+| 512 | 1.558 [1.458, 1.698] | 3.733 [3.460, 4.108] |
+| 1024 | 2.116 [1.954, 2.314] | 6.347 [5.823, 7.102] |
+| 2048 | 3.216 [2.978, 3.469] | 11.562 [10.658, 12.612] |
+| 4096 | 6.095 [5.665, 6.588] | 21.917 [20.055, 23.522] |
+| 8192 | 26.925 [25.257, 30.364] | 41.492 [38.922, 46.837] |
+| 16384 | 51.425 [47.486, 56.777] | 80.606 [74.423, 89.087] |
+
+Ordinary JAX is faster at every measured particle count. At 16,384 particles,
+the Pallas implementation takes **1.57× as long**. The initial TPU kernel
+streams particle tiles through a running minimum and computes distances for
+finished walks before masking their outputs. Its design differs from the GPU
+kernel's four-walk load reuse and finished-group skipping. These are tuning
+opportunities; profiling is needed to attribute the measured slowdown.
+
+![TPU particle scaling](benchmarks/results/tpu-colab/particle-scaling.png)
+
+#### Latency versus accuracy
+
+This sweep fixes 4,096 particles and seed 7, with 32 queries and 90 timed
+solves per backend and walk count. Point labels show walks per query.
+Both TPU implementations produce the same
+measured RMSE in this run, but Pallas takes longer.
+
+| Walks per query | JAX (ms) | JAX + Pallas (ms) | Voltage RMSE, both |
+| ---: | ---: | ---: | ---: |
+| 32 | 1.719 | 5.140 | 0.005778 |
+| 128 | 6.301 | 22.396 | 0.002834 |
+| 512 | 63.901 | 99.451 | 0.001437 |
+| 2048 | 282.407 | 442.421 | 0.000751 |
+
+![TPU solve latency versus voltage RMSE at 4,096 particles](benchmarks/results/tpu-colab/latency-accuracy.png)
+
+### Measurement limits and reproducibility
+
+No unfinished walks were observed in either TPU sweep. The shared accuracy
+references have finite Monte Carlo uncertainty, and many queries in screened
+regions yield zero estimates. The TPU accuracy sweep uses one cluster seed;
+the particle sweep uses three. These are warmed solve timings, not compilation
+or full simulation timings. No full-growth TPU benchmark series was collected.
+The Colab run did not record hardware telemetry or clock control, and the TPU
+Pallas implementation has not been tuned to establish a hardware performance
+limit.
+
+The GPU run used isolated processes with GPU warmup and sampled telemetry;
+clocks were not locked. WoSX used its default CUDA scheduling configuration.
+See the [GPU report](benchmarks/results/presentation-rerun/report.txt) and
+[TPU report](benchmarks/results/tpu-colab/report.txt) for details.
+
+TPU [metadata](benchmarks/results/tpu-colab/metadata.json),
+[raw measurements](benchmarks/results/tpu-colab/raw.zip), and CSV tables
+([particle scaling](benchmarks/results/tpu-colab/particle-scaling.csv),
+[latency–accuracy](benchmarks/results/tpu-colab/latency-accuracy.csv)) are saved
+alongside the plots. Regenerate the TPU figures with
+`uv run --with matplotlib python benchmarks/analyze_tpu.py`.

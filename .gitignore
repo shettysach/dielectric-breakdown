@@ -8,3 +8,7 @@ dist/
 *.json
 *.jpeg
 .direnv/
+
+# Saved TPU benchmark figures and summaries.
+!benchmarks/results/tpu-colab/*.png
+!benchmarks/results/tpu-colab/*.json

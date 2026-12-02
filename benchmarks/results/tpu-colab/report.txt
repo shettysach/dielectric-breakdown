@@ -1,0 +1,33 @@
+Google Colab TPU benchmark · TPU v5 lite · one JAX device
+JAX 0.12.1; jaxlib 0.12.1; libtpu 0.0.53.2
+
+Particle scaling: median ms [Q25, Q75]; 270 solves per backend and size
+Particles | JAX | JAX + Pallas
+256 | 1.475 [1.379, 1.627] | 2.466 [2.297, 2.748]
+512 | 1.558 [1.458, 1.698] | 3.733 [3.460, 4.108]
+1024 | 2.116 [1.954, 2.314] | 6.347 [5.823, 7.102]
+2048 | 3.216 [2.978, 3.469] | 11.562 [10.658, 12.612]
+4096 | 6.095 [5.665, 6.588] | 21.917 [20.055, 23.522]
+8192 | 26.925 [25.257, 30.364] | 41.492 [38.922, 46.837]
+16384 | 51.425 [47.486, 56.777] | 80.606 [74.423, 89.087]
+
+Latency–accuracy: 4,096 particles, seed 7; 90 solves per backend and walk count
+Walks | Backend | Median ms | RMSE
+32 | JAX | 1.719 | 0.005778
+32 | JAX + Pallas | 5.140 | 0.005778
+128 | JAX | 6.301 | 0.002834
+128 | JAX + Pallas | 22.396 | 0.002834
+512 | JAX | 63.901 | 0.001437
+512 | JAX + Pallas | 99.451 | 0.001437
+2048 | JAX | 282.407 | 0.000751
+2048 | JAX + Pallas | 442.421 | 0.000751
+
+Maximum unfinished fraction across both sweeps: 0.000000
+Frozen positions, query batches and accuracy references match the saved RTX 5090 inputs.
+Five warmups plus two seconds continuous warmup per batch; 30 interleaved timing rounds.
+Compilation, transfers and RNG-key creation excluded; completed solves explicitly synchronized.
+Particle scaling pools seeds 7/17/27; accuracy uses seed 7. Shading is timing Q25–Q75.
+Free-tier Colab run; no hardware telemetry or clock control was recorded.
+High zero-estimate frequency and finite Monte Carlo reference uncertainty limit accuracy claims.
+TPU Pallas is an initial implementation, not a tuned hardware performance limit.
+No full-growth TPU benchmark series was collected.
